@@ -126,3 +126,19 @@ def test_paging_from_any_origin_reaches_the_end_of_the_data(start_skip):
     pages = [[1, 2], [3, 4], [5, 6]]
     rows, _ = _drain(pages, page_size=2, start_skip=start_skip, total=6)
     assert rows == [1, 2, 3, 4, 5, 6][start_skip:]
+
+
+def test_tenant_departments_skip_is_applied_server_side():
+    """get_departments pages with skip; re-reading earlier pages is what made it slow."""
+    inv = AndromedaInventory.__new__(AndromedaInventory)
+    inv.default_page_size = 2
+    calls = []
+
+    def _base_fn(filters, size, skip):
+        calls.append((filters, size, skip))
+        return [{"department": "Sales"}]                # short page: the last one
+
+    inv.as_tenant_departments_base_fn = _base_fn
+    rows = list(inv.as_tenant_departments_itr(filters={"x": 1}, page_size=2, skip=4))
+    assert rows == [{"department": "Sales"}]
+    assert calls == [({"x": 1}, 2, 4)]

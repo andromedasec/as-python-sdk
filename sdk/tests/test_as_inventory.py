@@ -527,3 +527,88 @@ def test_user_attributes_itr_combined_filter(ai: AndromedaInventory):
         assert item["key"].lower().find(key[:3].lower()) != -1, (
             f"key {item['key']!r} does not match key filter"
         )
+
+# --- user attribute value counts (UserAttributeKeyEntry.valueCounts) -------------------------
+
+_HUMAN = {"identityType": {"equals": "HUMAN"}}
+
+
+def _counted_key(ai: AndromedaInventory) -> tuple[str, dict]:
+    """(key, filters) to count: department when the tenant has it, else the first key with
+    counts. Primary rows first, as the Explorer filter reads them; a stack whose rows are not
+    marked primary yet (kepler's is_primary backfill has not run) falls back to all rows, so
+    the query is still exercised end to end."""
+    keys = [a["key"] for a in ai.as_user_attributes_itr()]
+    if not keys:
+        _missing_fixture("tenant has no user attributes")
+    for filters in (_HUMAN, {**_HUMAN, "isPrimary": False}):
+        for key in ["department", *keys]:
+            if key in keys and ai.as_user_attribute_value_counts_base_fn(key, filters, 1, 0)[1]:
+                return key, filters
+    _missing_fixture("no user attribute key has counted values")
+
+
+def _all_counts(ai: AndromedaInventory, key: str, filters: dict, page_size: int = 50) -> list:
+    rest = {k: v for k, v in filters.items() if k != "identityType"}
+    return list(ai.as_user_attribute_value_counts_itr(
+        key, value_filters=rest, page_size=page_size, identity_type="HUMAN"))
+
+
+def test_value_counts_live_are_ranked_and_totalled(ai: AndromedaInventory):
+    key, filters = _counted_key(ai)
+    items, total = ai.as_user_attribute_value_counts_base_fn(key, filters, 25, 0)
+    logger.info("value counts key=%r filters=%s total=%s", key, filters, total)
+    assert items and total >= len(items)
+    order = [(-i["identityCount"], i["value"]) for i in items]
+    assert order == sorted(order), "largest first, ties by value"
+    assert all(i["identityCount"] >= 1 and i["value"].strip() for i in items)
+
+
+def test_value_counts_live_pages_cover_every_value_once(ai: AndromedaInventory):
+    key, filters = _counted_key(ai)
+    first, total = ai.as_user_attribute_value_counts_base_fn(key, filters, 25, 0)
+    every = _all_counts(ai, key, filters, page_size=2)        # small pages: many round trips
+    values = [r["value"] for r in every]
+    assert len(values) == total and len(set(values)) == total
+    assert every[:len(first)] == first, "paging keeps the same order"
+
+
+def test_value_counts_live_search_narrows_without_changing_counts(ai: AndromedaInventory):
+    key, filters = _counted_key(ai)
+    every = {r["value"]: r["identityCount"] for r in _all_counts(ai, key, filters)}
+    needle = next(iter(every))[:3]
+    found, total = ai.as_user_attribute_value_counts_base_fn(
+        key, {**filters, "value": {"icontains": needle.upper()}}, 200, 0)
+    assert found and total == len(found)
+    assert all(needle.lower() in r["value"].lower() for r in found)
+    assert {r["value"]: r["identityCount"] for r in found} == {
+        v: n for v, n in every.items() if needle.lower() in v.lower()}
+
+
+def test_value_counts_live_match_the_identities_filter(ai: AndromedaInventory):
+    """A value's count is the number of humans the Explorer user-attribute filter returns.
+    That filter reads primary rows only, so this needs a stack with primary rows."""
+    key, filters = _counted_key(ai)
+    if "isPrimary" in filters:
+        _missing_fixture("no primary user_attributes rows: the Explorer filter matches nobody")
+    every = _all_counts(ai, key, filters)
+    checked = 0
+    for row in [every[0], every[len(every) // 2], every[-1]]:
+        if row["identityCount"] > 2000:
+            continue                                   # keep the cross-check cheap
+        humans = list(ai.as_humans_itr(filters={"userAttributes": [
+            {"key": {"equals": key}, "value": {"equals": row["value"]}}]}))
+        assert len(humans) == row["identityCount"], row
+        checked += 1
+    assert checked
+
+
+def test_value_counts_live_values_are_in_the_catalog(ai: AndromedaInventory):
+    key, filters = _counted_key(ai)
+    counted = {r["value"] for r in _all_counts(ai, key, filters)}
+    catalog = {r["value"] for r in ai.as_user_attribute_values_itr(key=key, identity_type="HUMAN")}
+    assert counted - catalog == set(), "a counted value the catalog does not list"
+
+
+def test_value_counts_live_unknown_key_is_empty(ai: AndromedaInventory):
+    assert ai.as_user_attribute_value_counts_base_fn("no-such-key-zz", _HUMAN, 10, 0) == ([], 0)

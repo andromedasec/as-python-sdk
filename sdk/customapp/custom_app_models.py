@@ -296,7 +296,7 @@ class CustomAppNhiV2:
     username: str
     name: str
     id: str
-    type: Optional[str] = NhiType.CUSTOM_APP_NHI.name
+    type: Optional[str] = None
     is_external_client: Optional[bool] = False
     owner_id: Optional[str] = None
     custodian_id: Optional[str] = None
@@ -425,6 +425,8 @@ class CustomAppScopeV2:
     name: str
     type: str
     parent_scope_id: Optional[str] = None
+    # Owner user ids of this scope (e.g. a project's administrators). Matches customapp_scope.proto#5.
+    owners: List[str] = field(default_factory=list)
 
 class CustomAppScope(CustomAppScopeV2):
     """Deprecated class. Use only for backward compatibility"""
@@ -1072,9 +1074,14 @@ def _check_assignment_references(inventory: CustomAppInventory, strict_enums: bo
         if assignment.role_id not in inventory.roles:
             errors.append(f"Assignment '{assign_id}' role_id '{assignment.role_id}' not found in roles")
 
-        # Validate scope_id (optional)
-        if assignment.scope_id and assignment.scope_id not in inventory.scopes:
-            errors.append(f"Assignment '{assign_id}' scope_id '{assignment.scope_id}' not found in scopes")
+        # Validate scope_id (optional). An assignment may be scoped to a resource; the
+        # ingester types resource ids as RESOURCE_TYPE_CUSTOM_APPLICATION_RESOURCE.
+        if (
+            assignment.scope_id
+            and assignment.scope_id not in inventory.scopes
+            and assignment.scope_id not in inventory.resources
+        ):
+            errors.append(f"Assignment '{assign_id}' scope_id '{assignment.scope_id}' not found in scopes or resources")
 
         # Validate principal_type enum
         if strict_enums and assignment.principal_type not in [e.value for e in PrincipalType]:

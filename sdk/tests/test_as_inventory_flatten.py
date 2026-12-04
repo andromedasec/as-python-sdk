@@ -12,8 +12,11 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-from graphql import build_schema, print_ast
+from gql.dsl import DSLSchema
+from graphql import build_schema, print_ast, validate
 
+from api.graphql import graphql_query_snippets as gql_snippets
+from sdk import as_inventory
 from sdk.as_inventory import NESTED_PAGE_SIZE, AndromedaInventory
 
 
@@ -561,3 +564,174 @@ def test_tool_applications_page_without_owners():
     rows, _ = inv.fetch_tool_applications_page(filters=None, page_size=10, skip=0)
     assert rows[0]["owners"] == []
     assert rows[0]["owners_count"] == 0
+
+
+# ---------------------------------------------------------------------------
+# A USER's schema on the Users -> providers -> assignments queries
+#
+# The apiserver leaves fields a role may not read out of that role's introspection, and
+# the SDK builds its queries from the caller's own schema. Selecting a hidden field
+# (User.blastRiskLevel for a USER) raised AttributeError while the query was being
+# built, so the assignment tools failed for every USER caller before any request was
+# sent.
+# ---------------------------------------------------------------------------
+
+_USER_ASSIGNMENTS_SDL = """
+type Query { Users(filters: UserFilters, pageArgs: PageArgs): UserConnection }
+input Filter { equals: String }
+input PageArgs { pageSize: Int, skip: Int }
+input UserFilters { id: Filter, username: Filter, identityId: Filter }
+input UserProviderDataFilters { id: Filter }
+input AssignmentFilters { roleName: Filter }
+type PageInfo { count: Int }
+type UserConnection { edges: [UserEdge!]!, pageInfo: PageInfo! }
+type UserEdge { node: User! }
+type User { id: String, username: String, alternateUsername: String, blastRisk: Float,
+            userData: IdentityOriginData, attributes: UserAttributesConnection,
+            userProviderData(pageArgs: PageArgs, filters: UserProviderDataFilters):
+              UserProviderDataConnection }
+type IdentityOriginData { identityOriginType: String, originId: String, originName: String,
+            isSourceOfTruth: Boolean, originUserId: String, originUserName: String,
+            originUserUsername: String, passwordLastChangedAt: String,
+            deprovisionedAt: String, state: String, blastRisk: Float,
+            originUserExternalId: String, originUserEmail: String, identity: Identity }
+type Identity { id: String, name: String, username: String, email: String, state: String,
+            type: String, blastRisk: Float, risk: Float, activityCount: Int,
+            lastActivityAt: String, numAgents: Int, adDomain: String,
+            organizationalUnit: String, staleReason: String, identityDeleted: Boolean }
+type UserAttributesConnection { edges: [UserAttributeEdge!]! }
+type UserAttributeEdge { node: UserAttributeEntry! }
+type UserAttributeEntry { key: String, values: [String] }
+type UserProviderDataConnection { edges: [UserProviderDataEdge!]!, pageInfo: PageInfo! }
+type UserProviderDataEdge { node: Provider!, userProviderData: UserProviderData }
+type Provider { id: String, name: String, type: String, category: String,
+            isPrimaryIdentityProvider: Boolean, risk: Float, mode: String }
+type UserProviderData {
+  userResolvedAssignments(pageArgs: PageArgs, filters: AssignmentFilters):
+    AccountPolicyUserResolvedAssignmentsConnection }
+type AccountPolicyUserResolvedAssignmentsConnection {
+  edges: [AccountPolicyUserResolvedAssignmentEdge!]!, pageInfo: PageInfo! }
+type AccountPolicyUserResolvedAssignmentEdge { node: AccountPolicyUserResolvedAssignment! }
+type AccountPolicyUserResolvedAssignment { accountId: String, accountName: String,
+            accountMode: String, roleName: String, userId: String,
+            principalUsername: String, principalType: String, blastRisk: Float,
+            blastRiskLevel: String, scope: ScopeUnion }
+type AccountScopeData { id: String, name: String, type: String, isInherited: Boolean }
+union ScopeUnion = AccountScopeData
+"""
+
+# Fields of the full (admin) selection that a USER's schema above does not have.
+_HIDDEN_FROM_USER = ("updatedAt", "originCreatedAt", "policyType",
+                     "policyId", "providerName", "isSynced", "riskLevel", "lastLoginAt")
+
+# The four query builders on the get_identity_access_assignments /
+# get_user_providers_with_assignments / get_human_incarnation_access_assignments paths.
+_USERS_QUERY_CALLS = {
+    "user_provider_resolved_assignments": lambda inv: inv.as_user_provider_resolved_assignments_base_fn(
+        "u-1", "p-1", None, 10, 0),
+    "identity_resolved_assignments": lambda inv: inv.as_identity_resolved_assignments_base_fn(
+        "idn-1", None, 10, 0),
+    "user_providers_with_assignments": lambda inv: inv.as_user_providers_with_assignments_base_fn(
+        "u-1", None, None, 10, 0),
+    "users": lambda inv: inv.as_users_base_fn({"identityId": {"equals": "idn-1"}}, 10, 0),
+}
+
+
+def _users_query_inventory(schema):
+    inv = AndromedaInventory.__new__(AndromedaInventory)
+    inv.gql_client = MagicMock()
+    inv.gql_client.schema = schema
+    inv.gql_client.execute.return_value.formatted = {"data": {"Users": {"edges": []}}}
+    return inv
+
+
+def _executed_query_text_and_errors(inv):
+    query = inv.gql_client.execute.call_args[0][0]
+    document = getattr(query, "document", query)
+    return print_ast(document), [str(e) for e in validate(inv.gql_client.schema, document)]
+
+
+@pytest.mark.parametrize("call", _USERS_QUERY_CALLS.values(), ids=_USERS_QUERY_CALLS.keys())
+def test_users_queries_build_against_a_user_schema(call):
+    inv = _users_query_inventory(build_schema(_USER_ASSIGNMENTS_SDL))
+
+    call(inv)
+
+    text, errors = _executed_query_text_and_errors(inv)
+    assert not errors, errors
+    for field in _HIDDEN_FROM_USER:
+        assert not re.search(rf"\b{field}\b", text), field
+    # A USER's User type has no blastRiskLevel (its assignment type does), and the User
+    # fields are printed before the nested userData.
+    assert "blastRiskLevel" not in text.split("userData")[0]
+    assert re.search(r"\busername\b", text)
+
+
+@pytest.mark.parametrize("call", _USERS_QUERY_CALLS.values(), ids=_USERS_QUERY_CALLS.keys())
+def test_users_queries_keep_the_full_selection_for_an_admin_schema(call):
+    inv = _users_query_inventory(_repo_schema_or_skip())
+
+    call(inv)
+
+    text, errors = _executed_query_text_and_errors(inv)
+    assert not errors, errors
+    for field in ("blastRiskLevel", "updatedAt", "originCreatedAt", "riskLevel"):
+        assert re.search(rf"\b{field}\b", text), field
+
+
+@pytest.mark.parametrize("name", ["user_provider_resolved_assignments",
+                                  "identity_resolved_assignments"])
+def test_assignment_queries_select_policy_fields_for_an_admin_schema(name):
+    inv = _users_query_inventory(_repo_schema_or_skip())
+
+    _USERS_QUERY_CALLS[name](inv)
+
+    text, _ = _executed_query_text_and_errors(inv)
+    for field in ("policyType", "policyId", "providerName", "isSynced"):
+        assert re.search(rf"\b{field}\b", text), field
+
+
+_TRIVIAL_TYPES = ("User", "IdentityOriginData", "Identity", "Provider", "UserProviderData",
+                  "AccountPolicyUserResolvedAssignment")
+
+
+@pytest.mark.parametrize("type_name", _TRIVIAL_TYPES)
+def test_trivial_equals_the_generated_list_for_a_full_schema(type_name):
+    schema = _repo_schema_or_skip()
+    inv = _users_query_inventory(schema)
+    snippet_fn = getattr(gql_snippets, f"list_trivial_fields_{type_name}")
+    ds = DSLSchema(schema)
+
+    got = [f.ast_field.name.value for f in inv._trivial(ds, snippet_fn)]
+
+    assert got == [f.ast_field.name.value for f in snippet_fn(ds)]
+
+
+@pytest.mark.parametrize("type_name", _TRIVIAL_TYPES)
+def test_trivial_drops_exactly_the_fields_a_user_schema_lacks(type_name):
+    admin = _repo_schema_or_skip()
+    user = build_schema(_USER_ASSIGNMENTS_SDL)
+    snippet_fn = getattr(gql_snippets, f"list_trivial_fields_{type_name}")
+    wanted = [f.ast_field.name.value for f in snippet_fn(DSLSchema(admin))]
+    inv = _users_query_inventory(user)
+
+    got = [f.ast_field.name.value for f in inv._trivial(DSLSchema(user), snippet_fn)]
+
+    assert got == [n for n in wanted if n in user.type_map[type_name].fields]
+    assert len(got) < len(wanted)
+
+
+def test_no_selected_user_assignment_field_is_non_null():
+    """The server refuses owner-only fields on a record the caller may not read. A refused
+    non-null field would null its parent and, up the chain, the whole result; the selected
+    fields are all nullable, so a refusal costs one field (and gql raises for it, so the
+    tool reports an error rather than a wrong answer)."""
+    from graphql import is_non_null_type
+    schema = _repo_schema_or_skip()
+    ds = DSLSchema(schema)
+    for type_name in _TRIVIAL_TYPES:
+        generated = getattr(gql_snippets, f"list_trivial_fields_{type_name}")(ds)
+        for field in generated:
+            name = field.ast_field.name.value
+            assert not is_non_null_type(schema.type_map[type_name].fields[name].type), \
+                f"{type_name}.{name}"

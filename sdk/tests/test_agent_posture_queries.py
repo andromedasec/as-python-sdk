@@ -137,6 +137,16 @@ def test_agent_detail_unknown_id_is_none():
 # ---------------------------------------------------------------------------
 
 
+def test_agents_summary_query_is_valid_and_breaks_down_by_model():
+    inv = _inventory({"AgentsSummary": {"groupedByModel": [
+        {"count": 3, "model": {"name": "claude-sonnet-4", "provider": "Anthropic"}}]}})
+    summary = inv.fetch_agents_summary()
+    _assert_valid(inv)
+    query = print_ast(inv.gql_client.execute.call_args[0][0].document)
+    assert "groupedByModel" in query and "provider" in query
+    assert summary["groupedByModel"][0]["count"] == 3
+
+
 def test_data_freshness_query_is_valid():
     inv = _inventory({"TenantData": {"processingStatus": {"dataFreshness": {
         "health": "BEHIND", "sources": [{"providerName": "GCP"}]}}}})

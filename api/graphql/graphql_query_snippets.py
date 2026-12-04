@@ -203,6 +203,32 @@ def list_trivial_fields_GatewayEvent(ds: DSLSchema):
         ds.GatewayEvent.connectionId,
         ds.GatewayEvent.gatewayId,
         ds.GatewayEvent.resourcePath,
+        ds.GatewayEvent.networkCheck,
+        ds.GatewayEvent.sensitiveData,
+        ds.GatewayEvent.orgPolicyId,
+        ds.GatewayEvent.orgPolicyName,
+        ds.GatewayEvent.orgEffect,
+        ds.GatewayEvent.scanState,
+        ds.GatewayEvent.accessPolicyId,
+        ds.GatewayEvent.policyName,
+        ds.GatewayEvent.accessRequestId,
+        ds.GatewayEvent.inventoryAgentId,
+    )
+def list_trivial_fields_AgentGatewayNetworkRestrictionPreview(ds: DSLSchema):
+    """ List all trivial fields of the AgentGatewayNetworkRestrictionPreview type """
+    return (
+        ds.AgentGatewayNetworkRestrictionPreview.blockedCalls,
+        ds.AgentGatewayNetworkRestrictionPreview.checkedCalls,
+        ds.AgentGatewayNetworkRestrictionPreview.blockedAddresses,
+        ds.AgentGatewayNetworkRestrictionPreview.windowStart,
+    )
+def list_trivial_fields_AgentGatewayNetworkSourceAddress(ds: DSLSchema):
+    """ List all trivial fields of the AgentGatewayNetworkSourceAddress type """
+    return (
+        ds.AgentGatewayNetworkSourceAddress.sourceIp,
+        ds.AgentGatewayNetworkSourceAddress.calls,
+        ds.AgentGatewayNetworkSourceAddress.lastSeen,
+        ds.AgentGatewayNetworkSourceAddress.lastAgentName,
     )
 
 # End of file: andromeda/nonpublic/graph/gateway_events_service.proto
@@ -535,6 +561,37 @@ def list_trivial_fields_AgentDriftUser(ds: DSLSchema):
         ds.AgentDriftUser.name,
         ds.AgentDriftUser.email,
     )
+def list_trivial_fields_AccessKeyDriftModificationData(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyDriftModificationData type """
+    return (
+        ds.AccessKeyDriftModificationData.modificationType,
+        ds.AccessKeyDriftModificationData.isDeleted,
+        ds.AccessKeyDriftModificationData.dimensionChangesSummary,
+    )
+def list_trivial_fields_AccessKeyFieldDrift(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyFieldDrift type """
+    return (
+    )
+def list_trivial_fields_AccessKeyStatusChange(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyStatusChange type """
+    return (
+        ds.AccessKeyStatusChange.before,
+        ds.AccessKeyStatusChange.after,
+    )
+def list_trivial_fields_AccessKeyDecommissioningChange(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyDecommissioningChange type """
+    return (
+        ds.AccessKeyDecommissioningChange.before,
+        ds.AccessKeyDecommissioningChange.after,
+    )
+def list_trivial_fields_AccessKeyInsightChange(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyInsightChange type """
+    return (
+    )
+def list_trivial_fields_AccessKeyRiskFactorChange(ds: DSLSchema):
+    """ List all trivial fields of the AccessKeyRiskFactorChange type """
+    return (
+    )
 
 # End of file: andromeda/nonpublic/graph/explorer_drifts_service.proto
 
@@ -656,6 +713,76 @@ def list_trivial_fields_Integration(ds: DSLSchema):
     )
 
 # End of file: andromeda/nonpublic/graph/integration_service.proto
+
+# File: andromeda/nonpublic/graph/tool_application_gateway_bypass_service.proto
+def list_trivial_fields_ToolApplicationGatewayBypassSummariesResponse(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassSummariesResponse type """
+    return (
+        ds.ToolApplicationGatewayBypassSummariesResponse.windowStart,
+    )
+def list_trivial_fields_ToolApplicationGatewayBypassResponse(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassResponse type """
+    return (
+        ds.ToolApplicationGatewayBypassResponse.windowStart,
+        ds.ToolApplicationGatewayBypassResponse.acceptanceDays,
+        ds.ToolApplicationGatewayBypassResponse.detectionDisabled,
+        ds.ToolApplicationGatewayBypassResponse.profileId,
+        ds.ToolApplicationGatewayBypassResponse.profileName,
+    )
+def list_trivial_fields_ToolApplicationGatewayBypassAgent(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassAgent type """
+    return (
+        ds.ToolApplicationGatewayBypassAgent.agentKey,
+        ds.ToolApplicationGatewayBypassAgent.agentId,
+        ds.ToolApplicationGatewayBypassAgent.agentName,
+        ds.ToolApplicationGatewayBypassAgent.state,
+        ds.ToolApplicationGatewayBypassAgent.acceptanceExpired,
+        ds.ToolApplicationGatewayBypassAgent.callCount,
+        ds.ToolApplicationGatewayBypassAgent.lastDirectCallAt,
+        ds.ToolApplicationGatewayBypassAgent.acceptedAt,
+        ds.ToolApplicationGatewayBypassAgent.acceptedBy,
+        ds.ToolApplicationGatewayBypassAgent.expiresAt,
+    )
+def list_trivial_fields_ToolApplicationGatewayBypassSummary(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassSummary type """
+    return (
+        ds.ToolApplicationGatewayBypassSummary.applicationId,
+        ds.ToolApplicationGatewayBypassSummary.serverUrl,
+        ds.ToolApplicationGatewayBypassSummary.connectorApplicationId,
+        ds.ToolApplicationGatewayBypassSummary.connectorApplicationName,
+        ds.ToolApplicationGatewayBypassSummary.callCount,
+        ds.ToolApplicationGatewayBypassSummary.distinctAgents,
+        ds.ToolApplicationGatewayBypassSummary.distinctUsers,
+        ds.ToolApplicationGatewayBypassSummary.distinctTools,
+        ds.ToolApplicationGatewayBypassSummary.firstSeen,
+        ds.ToolApplicationGatewayBypassSummary.lastSeen,
+        ds.ToolApplicationGatewayBypassSummary.status,
+        ds.ToolApplicationGatewayBypassSummary.openAgents,
+        ds.ToolApplicationGatewayBypassSummary.acceptedAgents,
+        ds.ToolApplicationGatewayBypassSummary.acceptedUntil,
+    )
+def list_trivial_fields_ToolApplicationGatewayBypassTool(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassTool type """
+    return (
+        ds.ToolApplicationGatewayBypassTool.toolName,
+        ds.ToolApplicationGatewayBypassTool.callCount,
+        ds.ToolApplicationGatewayBypassTool.lastSeen,
+    )
+def list_trivial_fields_ToolApplicationGatewayBypassCall(ds: DSLSchema):
+    """ List all trivial fields of the ToolApplicationGatewayBypassCall type """
+    return (
+        ds.ToolApplicationGatewayBypassCall.timestamp,
+        ds.ToolApplicationGatewayBypassCall.toolName,
+        ds.ToolApplicationGatewayBypassCall.agentId,
+        ds.ToolApplicationGatewayBypassCall.agentName,
+        ds.ToolApplicationGatewayBypassCall.agentExternalId,
+        ds.ToolApplicationGatewayBypassCall.userId,
+        ds.ToolApplicationGatewayBypassCall.user,
+        ds.ToolApplicationGatewayBypassCall.providerId,
+        ds.ToolApplicationGatewayBypassCall.platformApp,
+    )
+
+# End of file: andromeda/nonpublic/graph/tool_application_gateway_bypass_service.proto
 
 # File: andromeda/nonpublic/graph/agent_behavior.proto
 def list_trivial_fields_AgentApplicationUsage(ds: DSLSchema):
@@ -903,6 +1030,20 @@ def list_trivial_user_fields_Resource(ds: DSLSchema):
         ds.Resource.accessibility,
         ds.Resource.accessLevels,
         ds.Resource.accessLevelCount,
+    )
+def list_trivial_fields_ResourceOpsInsightData(ds: DSLSchema):
+    """ List all trivial fields of the ResourceOpsInsightData type """
+    return (
+        ds.ResourceOpsInsightData.type,
+        ds.ResourceOpsInsightData.level,
+        ds.ResourceOpsInsightData.isAccepted,
+    )
+def list_trivial_user_fields_ResourceOpsInsightData(ds: DSLSchema):
+    """ List trivial fields of the ResourceOpsInsightData type accessible to USER role """
+    return (
+        ds.ResourceOpsInsightData.type,
+        ds.ResourceOpsInsightData.level,
+        ds.ResourceOpsInsightData.isAccepted,
     )
 def list_trivial_fields_ResourceIdentitiesConnection(ds: DSLSchema):
     """ List all trivial fields of the ResourceIdentitiesConnection type """
@@ -1260,6 +1401,13 @@ def list_trivial_fields_Linear(ds: DSLSchema):
         ds.Linear.width,
         ds.Linear.offset,
     )
+def list_trivial_user_fields_Linear(ds: DSLSchema):
+    """ List trivial fields of the Linear type accessible to USER role """
+    return (
+        ds.Linear.numFiniteBuckets,
+        ds.Linear.width,
+        ds.Linear.offset,
+    )
 def list_trivial_fields_Exponential(ds: DSLSchema):
     """ List all trivial fields of the Exponential type """
     return (
@@ -1297,6 +1445,7 @@ def list_trivial_fields_Distribution(ds: DSLSchema):
 def list_trivial_user_fields_Distribution(ds: DSLSchema):
     """ List trivial fields of the Distribution type accessible to USER role """
     return (
+        ds.Distribution.count,
         ds.Distribution.bucketCounts,
     )
 def list_trivial_fields_AgentsGroupedByCredentialMode(ds: DSLSchema):
@@ -1474,6 +1623,7 @@ def list_trivial_fields_Agent(ds: DSLSchema):
         ds.Agent.endUserAuthType,
         ds.Agent.isNotGoverned,
         ds.Agent.isGoverned,
+        ds.Agent.hasUnrestrictedAccess,
         ds.Agent.outboundIdentity,
         ds.Agent.invocationType,
         ds.Agent.isRegistered,
@@ -1507,6 +1657,7 @@ def list_trivial_user_fields_Agent(ds: DSLSchema):
         ds.Agent.agentActive,
         ds.Agent.isNotGoverned,
         ds.Agent.isGoverned,
+        ds.Agent.hasUnrestrictedAccess,
         ds.Agent.outboundIdentity,
         ds.Agent.invocationType,
         ds.Agent.isRegistered,
@@ -1756,6 +1907,8 @@ def list_trivial_fields_AgentActivity(ds: DSLSchema):
         ds.AgentActivity.sourceIp,
         ds.AgentActivity.agentExternalId,
         ds.AgentActivity.connectionId,
+        ds.AgentActivity.nonHumanIdentityId,
+        ds.AgentActivity.nonHumanIdentityUsername,
     )
 def list_trivial_fields_AgentOpsInsightData(ds: DSLSchema):
     """ List all trivial fields of the AgentOpsInsightData type """
@@ -1907,6 +2060,12 @@ def list_trivial_fields_AgentsGroupedByOnboardingState(ds: DSLSchema):
         ds.AgentsGroupedByOnboardingState.onboardingState,
         ds.AgentsGroupedByOnboardingState.count,
     )
+def list_trivial_fields_AgentsGroupedByOwnerSignificance(ds: DSLSchema):
+    """ List all trivial fields of the AgentsGroupedByOwnerSignificance type """
+    return (
+        ds.AgentsGroupedByOwnerSignificance.ownerSignificance,
+        ds.AgentsGroupedByOwnerSignificance.count,
+    )
 def list_trivial_fields_AgentGroupedByOpsInsight(ds: DSLSchema):
     """ List all trivial fields of the AgentGroupedByOpsInsight type """
     return (
@@ -2010,6 +2169,759 @@ def list_trivial_user_fields_NotificationHistoryMailData(ds: DSLSchema):
     )
 
 # End of file: andromeda/nonpublic/graph/notification_history_service.proto
+
+# File: andromeda/nonpublic/graph/automation_workflow_service.proto
+def list_trivial_fields_AutomationWorkflowConnection(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowConnection type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowEdge(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowEdge type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowNode(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowNode type """
+    return (
+        ds.AutomationWorkflowNode.id,
+        ds.AutomationWorkflowNode.name,
+        ds.AutomationWorkflowNode.description,
+        ds.AutomationWorkflowNode.enabled,
+        ds.AutomationWorkflowNode.ownerIdentityId,
+        ds.AutomationWorkflowNode.triggerType,
+        ds.AutomationWorkflowNode.triggerDescription,
+        ds.AutomationWorkflowNode.stepCount,
+        ds.AutomationWorkflowNode.createdAt,
+        ds.AutomationWorkflowNode.updatedAt,
+        ds.AutomationWorkflowNode.createdBy,
+        ds.AutomationWorkflowNode.updatedBy,
+        ds.AutomationWorkflowNode.publishedVersion,
+        ds.AutomationWorkflowNode.hasUnpublishedChanges,
+        ds.AutomationWorkflowNode.callableAs,
+    )
+def list_trivial_user_fields_AutomationWorkflowNode(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowNode type accessible to USER role """
+    return (
+        ds.AutomationWorkflowNode.id,
+        ds.AutomationWorkflowNode.name,
+        ds.AutomationWorkflowNode.description,
+        ds.AutomationWorkflowNode.enabled,
+        ds.AutomationWorkflowNode.ownerIdentityId,
+        ds.AutomationWorkflowNode.triggerType,
+        ds.AutomationWorkflowNode.triggerDescription,
+        ds.AutomationWorkflowNode.stepCount,
+        ds.AutomationWorkflowNode.createdAt,
+        ds.AutomationWorkflowNode.updatedAt,
+        ds.AutomationWorkflowNode.createdBy,
+        ds.AutomationWorkflowNode.updatedBy,
+        ds.AutomationWorkflowNode.publishedVersion,
+        ds.AutomationWorkflowNode.hasUnpublishedChanges,
+        ds.AutomationWorkflowNode.callableAs,
+    )
+def list_trivial_fields_AutomationWorkflowStepView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepView type """
+    return (
+        ds.AutomationWorkflowStepView.id,
+        ds.AutomationWorkflowStepView.parentScopeStepId,
+        ds.AutomationWorkflowStepView.branch,
+        ds.AutomationWorkflowStepView.index,
+        ds.AutomationWorkflowStepView.stepType,
+        ds.AutomationWorkflowStepView.flowControlType,
+        ds.AutomationWorkflowStepView.label,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepView(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepView type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepView.id,
+        ds.AutomationWorkflowStepView.parentScopeStepId,
+        ds.AutomationWorkflowStepView.branch,
+        ds.AutomationWorkflowStepView.index,
+        ds.AutomationWorkflowStepView.stepType,
+        ds.AutomationWorkflowStepView.flowControlType,
+        ds.AutomationWorkflowStepView.label,
+    )
+def list_trivial_fields_AutomationWorkflowIfView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowIfView type """
+    return (
+        ds.AutomationWorkflowIfView.elseRemoved,
+    )
+def list_trivial_user_fields_AutomationWorkflowIfView(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowIfView type accessible to USER role """
+    return (
+        ds.AutomationWorkflowIfView.elseRemoved,
+    )
+def list_trivial_fields_AutomationWorkflowForEachView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowForEachView type """
+    return (
+        ds.AutomationWorkflowForEachView.itemName,
+        ds.AutomationWorkflowForEachView.maxItems,
+    )
+def list_trivial_user_fields_AutomationWorkflowForEachView(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowForEachView type accessible to USER role """
+    return (
+        ds.AutomationWorkflowForEachView.itemName,
+        ds.AutomationWorkflowForEachView.maxItems,
+    )
+def list_trivial_fields_AutomationWorkflowsSummary(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowsSummary type """
+    return (
+        ds.AutomationWorkflowsSummary.totalCount,
+        ds.AutomationWorkflowsSummary.createdThisMonth,
+    )
+def list_trivial_user_fields_AutomationWorkflowsSummary(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowsSummary type accessible to USER role """
+    return (
+        ds.AutomationWorkflowsSummary.totalCount,
+        ds.AutomationWorkflowsSummary.createdThisMonth,
+    )
+def list_trivial_fields_AutomationWorkflowsGroupedByEnabled(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowsGroupedByEnabled type """
+    return (
+        ds.AutomationWorkflowsGroupedByEnabled.enabled,
+        ds.AutomationWorkflowsGroupedByEnabled.count,
+    )
+def list_trivial_user_fields_AutomationWorkflowsGroupedByEnabled(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowsGroupedByEnabled type accessible to USER role """
+    return (
+        ds.AutomationWorkflowsGroupedByEnabled.enabled,
+        ds.AutomationWorkflowsGroupedByEnabled.count,
+    )
+def list_trivial_fields_AutomationWorkflowsGroupedByTriggerType(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowsGroupedByTriggerType type """
+    return (
+        ds.AutomationWorkflowsGroupedByTriggerType.triggerType,
+        ds.AutomationWorkflowsGroupedByTriggerType.count,
+    )
+def list_trivial_user_fields_AutomationWorkflowsGroupedByTriggerType(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowsGroupedByTriggerType type accessible to USER role """
+    return (
+        ds.AutomationWorkflowsGroupedByTriggerType.triggerType,
+        ds.AutomationWorkflowsGroupedByTriggerType.count,
+    )
+def list_trivial_fields_AutomationWorkflowStepCatalog(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepCatalog type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowCatalogEntry(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowCatalogEntry type """
+    return (
+        ds.AutomationWorkflowCatalogEntry.stepType,
+        ds.AutomationWorkflowCatalogEntry.flowControlType,
+        ds.AutomationWorkflowCatalogEntry.category,
+        ds.AutomationWorkflowCatalogEntry.displayName,
+        ds.AutomationWorkflowCatalogEntry.description,
+        ds.AutomationWorkflowCatalogEntry.available,
+        ds.AutomationWorkflowCatalogEntry.unavailableReason,
+    )
+def list_trivial_fields_AutomationWorkflowContextVariable(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowContextVariable type """
+    return (
+        ds.AutomationWorkflowContextVariable.path,
+        ds.AutomationWorkflowContextVariable.valueType,
+        ds.AutomationWorkflowContextVariable.sourceStepId,
+        ds.AutomationWorkflowContextVariable.description,
+        ds.AutomationWorkflowContextVariable.sensitive,
+    )
+def list_trivial_user_fields_AutomationWorkflowContextVariable(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowContextVariable type accessible to USER role """
+    return (
+        ds.AutomationWorkflowContextVariable.path,
+        ds.AutomationWorkflowContextVariable.valueType,
+        ds.AutomationWorkflowContextVariable.sourceStepId,
+        ds.AutomationWorkflowContextVariable.description,
+        ds.AutomationWorkflowContextVariable.sensitive,
+    )
+def list_trivial_fields_AutomationWorkflowActionCatalog(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionCatalog type """
+    return (
+        ds.AutomationWorkflowActionCatalog.totalCount,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionCatalog(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionCatalog type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionCatalog.totalCount,
+    )
+def list_trivial_fields_AutomationWorkflowActionDetail(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionDetail type """
+    return (
+        ds.AutomationWorkflowActionDetail.action,
+        ds.AutomationWorkflowActionDetail.version,
+        ds.AutomationWorkflowActionDetail.latestVersion,
+        ds.AutomationWorkflowActionDetail.workflowId,
+        ds.AutomationWorkflowActionDetail.createdAt,
+        ds.AutomationWorkflowActionDetail.createdBy,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionDetail(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionDetail type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionDetail.action,
+        ds.AutomationWorkflowActionDetail.version,
+        ds.AutomationWorkflowActionDetail.latestVersion,
+        ds.AutomationWorkflowActionDetail.workflowId,
+        ds.AutomationWorkflowActionDetail.createdAt,
+        ds.AutomationWorkflowActionDetail.createdBy,
+    )
+def list_trivial_fields_AutomationWorkflowCustomActionDefinition(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowCustomActionDefinition type """
+    return (
+        ds.AutomationWorkflowCustomActionDefinition.id,
+    )
+def list_trivial_fields_AutomationWorkflowWebhookView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWebhookView type """
+    return (
+        ds.AutomationWorkflowWebhookView.url,
+        ds.AutomationWorkflowWebhookView.method,
+        ds.AutomationWorkflowWebhookView.hasBearerToken,
+        ds.AutomationWorkflowWebhookView.hasSigningSecret,
+    )
+def list_trivial_fields_AutomationWorkflowFunctionView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowFunctionView type """
+    return (
+        ds.AutomationWorkflowFunctionView.runtime,
+        ds.AutomationWorkflowFunctionView.source,
+    )
+def list_trivial_fields_AutomationWorkflowActionVersionSummary(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionVersionSummary type """
+    return (
+        ds.AutomationWorkflowActionVersionSummary.version,
+        ds.AutomationWorkflowActionVersionSummary.createdAt,
+        ds.AutomationWorkflowActionVersionSummary.createdBy,
+        ds.AutomationWorkflowActionVersionSummary.note,
+        ds.AutomationWorkflowActionVersionSummary.pinnedByCount,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionVersionSummary(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionVersionSummary type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionVersionSummary.version,
+        ds.AutomationWorkflowActionVersionSummary.createdAt,
+        ds.AutomationWorkflowActionVersionSummary.createdBy,
+        ds.AutomationWorkflowActionVersionSummary.note,
+        ds.AutomationWorkflowActionVersionSummary.pinnedByCount,
+    )
+def list_trivial_fields_AutomationWorkflowActionUsage(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionUsage type """
+    return (
+        ds.AutomationWorkflowActionUsage.workflowId,
+        ds.AutomationWorkflowActionUsage.workflowName,
+        ds.AutomationWorkflowActionUsage.workflowVersion,
+        ds.AutomationWorkflowActionUsage.actionVersion,
+        ds.AutomationWorkflowActionUsage.enabled,
+        ds.AutomationWorkflowActionUsage.stepIds,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionUsage(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionUsage type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionUsage.workflowId,
+        ds.AutomationWorkflowActionUsage.workflowName,
+        ds.AutomationWorkflowActionUsage.workflowVersion,
+        ds.AutomationWorkflowActionUsage.actionVersion,
+        ds.AutomationWorkflowActionUsage.enabled,
+        ds.AutomationWorkflowActionUsage.stepIds,
+    )
+def list_trivial_fields_AutomationWorkflowExecutionConnection(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowExecutionConnection type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowExecutionEdge(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowExecutionEdge type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowExecutionNode(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowExecutionNode type """
+    return (
+        ds.AutomationWorkflowExecutionNode.id,
+        ds.AutomationWorkflowExecutionNode.displayId,
+        ds.AutomationWorkflowExecutionNode.workflowId,
+        ds.AutomationWorkflowExecutionNode.workflowName,
+        ds.AutomationWorkflowExecutionNode.version,
+        ds.AutomationWorkflowExecutionNode.status,
+        ds.AutomationWorkflowExecutionNode.dryRun,
+        ds.AutomationWorkflowExecutionNode.triggerType,
+        ds.AutomationWorkflowExecutionNode.startedBy,
+        ds.AutomationWorkflowExecutionNode.argsJson,
+        ds.AutomationWorkflowExecutionNode.outputsJson,
+        ds.AutomationWorkflowExecutionNode.createdAt,
+        ds.AutomationWorkflowExecutionNode.startedAt,
+        ds.AutomationWorkflowExecutionNode.endedAt,
+        ds.AutomationWorkflowExecutionNode.retryOfExecutionId,
+        ds.AutomationWorkflowExecutionNode.blockedByExecutionId,
+        ds.AutomationWorkflowExecutionNode.parentExecutionId,
+        ds.AutomationWorkflowExecutionNode.currentStepExecutionId,
+    )
+def list_trivial_user_fields_AutomationWorkflowExecutionNode(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowExecutionNode type accessible to USER role """
+    return (
+        ds.AutomationWorkflowExecutionNode.id,
+        ds.AutomationWorkflowExecutionNode.displayId,
+        ds.AutomationWorkflowExecutionNode.workflowId,
+        ds.AutomationWorkflowExecutionNode.workflowName,
+        ds.AutomationWorkflowExecutionNode.version,
+        ds.AutomationWorkflowExecutionNode.status,
+        ds.AutomationWorkflowExecutionNode.dryRun,
+        ds.AutomationWorkflowExecutionNode.triggerType,
+        ds.AutomationWorkflowExecutionNode.startedBy,
+        ds.AutomationWorkflowExecutionNode.argsJson,
+        ds.AutomationWorkflowExecutionNode.outputsJson,
+        ds.AutomationWorkflowExecutionNode.createdAt,
+        ds.AutomationWorkflowExecutionNode.startedAt,
+        ds.AutomationWorkflowExecutionNode.endedAt,
+        ds.AutomationWorkflowExecutionNode.retryOfExecutionId,
+        ds.AutomationWorkflowExecutionNode.blockedByExecutionId,
+        ds.AutomationWorkflowExecutionNode.parentExecutionId,
+        ds.AutomationWorkflowExecutionNode.currentStepExecutionId,
+    )
+def list_trivial_fields_AutomationWorkflowStepExecutionView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepExecutionView type """
+    return (
+        ds.AutomationWorkflowStepExecutionView.id,
+        ds.AutomationWorkflowStepExecutionView.stepId,
+        ds.AutomationWorkflowStepExecutionView.path,
+        ds.AutomationWorkflowStepExecutionView.parentStepExecutionId,
+        ds.AutomationWorkflowStepExecutionView.branch,
+        ds.AutomationWorkflowStepExecutionView.iteration,
+        ds.AutomationWorkflowStepExecutionView.index,
+        ds.AutomationWorkflowStepExecutionView.depth,
+        ds.AutomationWorkflowStepExecutionView.label,
+        ds.AutomationWorkflowStepExecutionView.stepType,
+        ds.AutomationWorkflowStepExecutionView.flowControlType,
+        ds.AutomationWorkflowStepExecutionView.action,
+        ds.AutomationWorkflowStepExecutionView.status,
+        ds.AutomationWorkflowStepExecutionView.note,
+        ds.AutomationWorkflowStepExecutionView.condition,
+        ds.AutomationWorkflowStepExecutionView.conditionValueJson,
+        ds.AutomationWorkflowStepExecutionView.itemsCount,
+        ds.AutomationWorkflowStepExecutionView.inputsJson,
+        ds.AutomationWorkflowStepExecutionView.outputsJson,
+        ds.AutomationWorkflowStepExecutionView.startedAt,
+        ds.AutomationWorkflowStepExecutionView.endedAt,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepExecutionView(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepExecutionView type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepExecutionView.id,
+        ds.AutomationWorkflowStepExecutionView.stepId,
+        ds.AutomationWorkflowStepExecutionView.path,
+        ds.AutomationWorkflowStepExecutionView.parentStepExecutionId,
+        ds.AutomationWorkflowStepExecutionView.branch,
+        ds.AutomationWorkflowStepExecutionView.iteration,
+        ds.AutomationWorkflowStepExecutionView.index,
+        ds.AutomationWorkflowStepExecutionView.depth,
+        ds.AutomationWorkflowStepExecutionView.label,
+        ds.AutomationWorkflowStepExecutionView.stepType,
+        ds.AutomationWorkflowStepExecutionView.flowControlType,
+        ds.AutomationWorkflowStepExecutionView.action,
+        ds.AutomationWorkflowStepExecutionView.status,
+        ds.AutomationWorkflowStepExecutionView.note,
+        ds.AutomationWorkflowStepExecutionView.condition,
+        ds.AutomationWorkflowStepExecutionView.conditionValueJson,
+        ds.AutomationWorkflowStepExecutionView.itemsCount,
+        ds.AutomationWorkflowStepExecutionView.inputsJson,
+        ds.AutomationWorkflowStepExecutionView.outputsJson,
+        ds.AutomationWorkflowStepExecutionView.startedAt,
+        ds.AutomationWorkflowStepExecutionView.endedAt,
+    )
+def list_trivial_fields_AutomationWorkflowActionExecutionConnection(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionExecutionConnection type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowActionExecutionEdge(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionExecutionEdge type """
+    return (
+    )
+def list_trivial_fields_AutomationWorkflowActionExecutionNode(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionExecutionNode type """
+    return (
+        ds.AutomationWorkflowActionExecutionNode.id,
+        ds.AutomationWorkflowActionExecutionNode.action,
+        ds.AutomationWorkflowActionExecutionNode.actionVersion,
+        ds.AutomationWorkflowActionExecutionNode.kind,
+        ds.AutomationWorkflowActionExecutionNode.status,
+        ds.AutomationWorkflowActionExecutionNode.dryRun,
+        ds.AutomationWorkflowActionExecutionNode.workflowExecutionId,
+        ds.AutomationWorkflowActionExecutionNode.workflowExecutionDisplayId,
+        ds.AutomationWorkflowActionExecutionNode.stepExecutionId,
+        ds.AutomationWorkflowActionExecutionNode.stepPath,
+        ds.AutomationWorkflowActionExecutionNode.inputsJson,
+        ds.AutomationWorkflowActionExecutionNode.outputsJson,
+        ds.AutomationWorkflowActionExecutionNode.createdAt,
+        ds.AutomationWorkflowActionExecutionNode.startedAt,
+        ds.AutomationWorkflowActionExecutionNode.endedAt,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionExecutionNode(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionExecutionNode type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionExecutionNode.id,
+        ds.AutomationWorkflowActionExecutionNode.action,
+        ds.AutomationWorkflowActionExecutionNode.actionVersion,
+        ds.AutomationWorkflowActionExecutionNode.kind,
+        ds.AutomationWorkflowActionExecutionNode.status,
+        ds.AutomationWorkflowActionExecutionNode.dryRun,
+        ds.AutomationWorkflowActionExecutionNode.workflowExecutionId,
+        ds.AutomationWorkflowActionExecutionNode.workflowExecutionDisplayId,
+        ds.AutomationWorkflowActionExecutionNode.stepExecutionId,
+        ds.AutomationWorkflowActionExecutionNode.stepPath,
+        ds.AutomationWorkflowActionExecutionNode.inputsJson,
+        ds.AutomationWorkflowActionExecutionNode.outputsJson,
+        ds.AutomationWorkflowActionExecutionNode.createdAt,
+        ds.AutomationWorkflowActionExecutionNode.startedAt,
+        ds.AutomationWorkflowActionExecutionNode.endedAt,
+    )
+def list_trivial_fields_AutomationWorkflowAttemptView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowAttemptView type """
+    return (
+        ds.AutomationWorkflowAttemptView.id,
+        ds.AutomationWorkflowAttemptView.number,
+        ds.AutomationWorkflowAttemptView.startedAt,
+        ds.AutomationWorkflowAttemptView.endedAt,
+        ds.AutomationWorkflowAttemptView.succeeded,
+        ds.AutomationWorkflowAttemptView.console,
+        ds.AutomationWorkflowAttemptView.consoleTruncated,
+    )
+def list_trivial_user_fields_AutomationWorkflowAttemptView(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowAttemptView type accessible to USER role """
+    return (
+        ds.AutomationWorkflowAttemptView.id,
+        ds.AutomationWorkflowAttemptView.number,
+        ds.AutomationWorkflowAttemptView.startedAt,
+        ds.AutomationWorkflowAttemptView.endedAt,
+        ds.AutomationWorkflowAttemptView.succeeded,
+    )
+def list_trivial_fields_AutomationWorkflowHttpExchangeView(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowHttpExchangeView type """
+    return (
+        ds.AutomationWorkflowHttpExchangeView.method,
+        ds.AutomationWorkflowHttpExchangeView.url,
+        ds.AutomationWorkflowHttpExchangeView.requestBody,
+        ds.AutomationWorkflowHttpExchangeView.requestTruncated,
+        ds.AutomationWorkflowHttpExchangeView.sent,
+        ds.AutomationWorkflowHttpExchangeView.status,
+        ds.AutomationWorkflowHttpExchangeView.responseBody,
+        ds.AutomationWorkflowHttpExchangeView.responseTruncated,
+        ds.AutomationWorkflowHttpExchangeView.durationMs,
+    )
+def list_trivial_fields_AutomationWorkflowTrailEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowTrailEvent type """
+    return (
+        ds.AutomationWorkflowTrailEvent.id,
+        ds.AutomationWorkflowTrailEvent.occurredAt,
+        ds.AutomationWorkflowTrailEvent.stepExecutionId,
+        ds.AutomationWorkflowTrailEvent.actionExecutionId,
+    )
+def list_trivial_user_fields_AutomationWorkflowTrailEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowTrailEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowTrailEvent.id,
+        ds.AutomationWorkflowTrailEvent.occurredAt,
+        ds.AutomationWorkflowTrailEvent.stepExecutionId,
+        ds.AutomationWorkflowTrailEvent.actionExecutionId,
+    )
+def list_trivial_fields_AutomationWorkflowRunStartedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowRunStartedEvent type """
+    return (
+        ds.AutomationWorkflowRunStartedEvent.version,
+        ds.AutomationWorkflowRunStartedEvent.dryRun,
+    )
+def list_trivial_user_fields_AutomationWorkflowRunStartedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowRunStartedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowRunStartedEvent.version,
+        ds.AutomationWorkflowRunStartedEvent.dryRun,
+    )
+def list_trivial_fields_AutomationWorkflowRunEndedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowRunEndedEvent type """
+    return (
+        ds.AutomationWorkflowRunEndedEvent.status,
+    )
+def list_trivial_user_fields_AutomationWorkflowRunEndedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowRunEndedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowRunEndedEvent.status,
+    )
+def list_trivial_fields_AutomationWorkflowRunCancelledEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowRunCancelledEvent type """
+    return (
+        ds.AutomationWorkflowRunCancelledEvent.cancelledById,
+        ds.AutomationWorkflowRunCancelledEvent.cancelledByEmail,
+    )
+def list_trivial_user_fields_AutomationWorkflowRunCancelledEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowRunCancelledEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowRunCancelledEvent.cancelledById,
+        ds.AutomationWorkflowRunCancelledEvent.cancelledByEmail,
+    )
+def list_trivial_fields_AutomationWorkflowStepStartedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepStartedEvent type """
+    return (
+        ds.AutomationWorkflowStepStartedEvent.stepId,
+        ds.AutomationWorkflowStepStartedEvent.path,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepStartedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepStartedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepStartedEvent.stepId,
+        ds.AutomationWorkflowStepStartedEvent.path,
+    )
+def list_trivial_fields_AutomationWorkflowStepSucceededEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepSucceededEvent type """
+    return (
+        ds.AutomationWorkflowStepSucceededEvent.stepId,
+        ds.AutomationWorkflowStepSucceededEvent.path,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepSucceededEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepSucceededEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepSucceededEvent.stepId,
+        ds.AutomationWorkflowStepSucceededEvent.path,
+    )
+def list_trivial_fields_AutomationWorkflowStepFailedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepFailedEvent type """
+    return (
+        ds.AutomationWorkflowStepFailedEvent.stepId,
+        ds.AutomationWorkflowStepFailedEvent.path,
+        ds.AutomationWorkflowStepFailedEvent.runContinued,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepFailedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepFailedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepFailedEvent.stepId,
+        ds.AutomationWorkflowStepFailedEvent.path,
+        ds.AutomationWorkflowStepFailedEvent.runContinued,
+    )
+def list_trivial_fields_AutomationWorkflowStepSkippedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowStepSkippedEvent type """
+    return (
+        ds.AutomationWorkflowStepSkippedEvent.stepId,
+        ds.AutomationWorkflowStepSkippedEvent.path,
+        ds.AutomationWorkflowStepSkippedEvent.reason,
+    )
+def list_trivial_user_fields_AutomationWorkflowStepSkippedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowStepSkippedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowStepSkippedEvent.stepId,
+        ds.AutomationWorkflowStepSkippedEvent.path,
+        ds.AutomationWorkflowStepSkippedEvent.reason,
+    )
+def list_trivial_fields_AutomationWorkflowBranchTakenEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowBranchTakenEvent type """
+    return (
+        ds.AutomationWorkflowBranchTakenEvent.stepId,
+        ds.AutomationWorkflowBranchTakenEvent.branch,
+        ds.AutomationWorkflowBranchTakenEvent.condition,
+        ds.AutomationWorkflowBranchTakenEvent.conditionValueJson,
+    )
+def list_trivial_user_fields_AutomationWorkflowBranchTakenEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowBranchTakenEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowBranchTakenEvent.stepId,
+        ds.AutomationWorkflowBranchTakenEvent.branch,
+        ds.AutomationWorkflowBranchTakenEvent.condition,
+        ds.AutomationWorkflowBranchTakenEvent.conditionValueJson,
+    )
+def list_trivial_fields_AutomationWorkflowWaitStartedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWaitStartedEvent type """
+    return (
+        ds.AutomationWorkflowWaitStartedEvent.stepId,
+        ds.AutomationWorkflowWaitStartedEvent.condition,
+        ds.AutomationWorkflowWaitStartedEvent.until,
+        ds.AutomationWorkflowWaitStartedEvent.timeoutAt,
+        ds.AutomationWorkflowWaitStartedEvent.everySeconds,
+    )
+def list_trivial_user_fields_AutomationWorkflowWaitStartedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowWaitStartedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowWaitStartedEvent.stepId,
+        ds.AutomationWorkflowWaitStartedEvent.condition,
+        ds.AutomationWorkflowWaitStartedEvent.until,
+        ds.AutomationWorkflowWaitStartedEvent.timeoutAt,
+        ds.AutomationWorkflowWaitStartedEvent.everySeconds,
+    )
+def list_trivial_fields_AutomationWorkflowWaitCheckedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWaitCheckedEvent type """
+    return (
+        ds.AutomationWorkflowWaitCheckedEvent.stepId,
+        ds.AutomationWorkflowWaitCheckedEvent.checkAction,
+        ds.AutomationWorkflowWaitCheckedEvent.checkOutputsJson,
+        ds.AutomationWorkflowWaitCheckedEvent.conditionValueJson,
+    )
+def list_trivial_user_fields_AutomationWorkflowWaitCheckedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowWaitCheckedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowWaitCheckedEvent.stepId,
+        ds.AutomationWorkflowWaitCheckedEvent.checkAction,
+        ds.AutomationWorkflowWaitCheckedEvent.checkOutputsJson,
+        ds.AutomationWorkflowWaitCheckedEvent.conditionValueJson,
+    )
+def list_trivial_fields_AutomationWorkflowWaitEndedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWaitEndedEvent type """
+    return (
+        ds.AutomationWorkflowWaitEndedEvent.stepId,
+        ds.AutomationWorkflowWaitEndedEvent.satisfied,
+        ds.AutomationWorkflowWaitEndedEvent.timedOut,
+    )
+def list_trivial_user_fields_AutomationWorkflowWaitEndedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowWaitEndedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowWaitEndedEvent.stepId,
+        ds.AutomationWorkflowWaitEndedEvent.satisfied,
+        ds.AutomationWorkflowWaitEndedEvent.timedOut,
+    )
+def list_trivial_fields_AutomationWorkflowActionAttemptStartedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionAttemptStartedEvent type """
+    return (
+        ds.AutomationWorkflowActionAttemptStartedEvent.action,
+        ds.AutomationWorkflowActionAttemptStartedEvent.actionVersion,
+        ds.AutomationWorkflowActionAttemptStartedEvent.attempt,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionAttemptStartedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionAttemptStartedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionAttemptStartedEvent.action,
+        ds.AutomationWorkflowActionAttemptStartedEvent.actionVersion,
+        ds.AutomationWorkflowActionAttemptStartedEvent.attempt,
+    )
+def list_trivial_fields_AutomationWorkflowActionAttemptFailedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionAttemptFailedEvent type """
+    return (
+        ds.AutomationWorkflowActionAttemptFailedEvent.action,
+        ds.AutomationWorkflowActionAttemptFailedEvent.attempt,
+        ds.AutomationWorkflowActionAttemptFailedEvent.willRetry,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionAttemptFailedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionAttemptFailedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionAttemptFailedEvent.action,
+        ds.AutomationWorkflowActionAttemptFailedEvent.attempt,
+        ds.AutomationWorkflowActionAttemptFailedEvent.willRetry,
+    )
+def list_trivial_fields_AutomationWorkflowActionSucceededEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionSucceededEvent type """
+    return (
+        ds.AutomationWorkflowActionSucceededEvent.action,
+        ds.AutomationWorkflowActionSucceededEvent.actionVersion,
+        ds.AutomationWorkflowActionSucceededEvent.attempts,
+        ds.AutomationWorkflowActionSucceededEvent.outputsJson,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionSucceededEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionSucceededEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionSucceededEvent.action,
+        ds.AutomationWorkflowActionSucceededEvent.actionVersion,
+        ds.AutomationWorkflowActionSucceededEvent.attempts,
+        ds.AutomationWorkflowActionSucceededEvent.outputsJson,
+    )
+def list_trivial_fields_AutomationWorkflowActionFailedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionFailedEvent type """
+    return (
+        ds.AutomationWorkflowActionFailedEvent.action,
+        ds.AutomationWorkflowActionFailedEvent.actionVersion,
+        ds.AutomationWorkflowActionFailedEvent.attempts,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionFailedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionFailedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionFailedEvent.action,
+        ds.AutomationWorkflowActionFailedEvent.actionVersion,
+        ds.AutomationWorkflowActionFailedEvent.attempts,
+    )
+def list_trivial_fields_AutomationWorkflowActionOperationStepEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionOperationStepEvent type """
+    return (
+        ds.AutomationWorkflowActionOperationStepEvent.action,
+        ds.AutomationWorkflowActionOperationStepEvent.step,
+        ds.AutomationWorkflowActionOperationStepEvent.status,
+        ds.AutomationWorkflowActionOperationStepEvent.resourceType,
+        ds.AutomationWorkflowActionOperationStepEvent.resourceId,
+        ds.AutomationWorkflowActionOperationStepEvent.errorCode,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionOperationStepEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionOperationStepEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionOperationStepEvent.action,
+        ds.AutomationWorkflowActionOperationStepEvent.step,
+        ds.AutomationWorkflowActionOperationStepEvent.status,
+        ds.AutomationWorkflowActionOperationStepEvent.resourceType,
+        ds.AutomationWorkflowActionOperationStepEvent.resourceId,
+        ds.AutomationWorkflowActionOperationStepEvent.errorCode,
+    )
+def list_trivial_fields_AutomationWorkflowWebhookCalledEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWebhookCalledEvent type """
+    return (
+        ds.AutomationWorkflowWebhookCalledEvent.action,
+        ds.AutomationWorkflowWebhookCalledEvent.attempt,
+        ds.AutomationWorkflowWebhookCalledEvent.method,
+        ds.AutomationWorkflowWebhookCalledEvent.url,
+        ds.AutomationWorkflowWebhookCalledEvent.sent,
+        ds.AutomationWorkflowWebhookCalledEvent.status,
+        ds.AutomationWorkflowWebhookCalledEvent.durationMs,
+    )
+def list_trivial_user_fields_AutomationWorkflowWebhookCalledEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowWebhookCalledEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowWebhookCalledEvent.action,
+        ds.AutomationWorkflowWebhookCalledEvent.attempt,
+        ds.AutomationWorkflowWebhookCalledEvent.method,
+        ds.AutomationWorkflowWebhookCalledEvent.url,
+        ds.AutomationWorkflowWebhookCalledEvent.sent,
+        ds.AutomationWorkflowWebhookCalledEvent.status,
+        ds.AutomationWorkflowWebhookCalledEvent.durationMs,
+    )
+def list_trivial_fields_AutomationWorkflowNotificationSentEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowNotificationSentEvent type """
+    return (
+        ds.AutomationWorkflowNotificationSentEvent.recipientId,
+        ds.AutomationWorkflowNotificationSentEvent.recipientName,
+        ds.AutomationWorkflowNotificationSentEvent.recipientEmail,
+        ds.AutomationWorkflowNotificationSentEvent.recipientType,
+        ds.AutomationWorkflowNotificationSentEvent.channel,
+    )
+def list_trivial_user_fields_AutomationWorkflowNotificationSentEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowNotificationSentEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowNotificationSentEvent.recipientId,
+        ds.AutomationWorkflowNotificationSentEvent.recipientName,
+        ds.AutomationWorkflowNotificationSentEvent.recipientEmail,
+        ds.AutomationWorkflowNotificationSentEvent.recipientType,
+        ds.AutomationWorkflowNotificationSentEvent.channel,
+    )
+def list_trivial_fields_AutomationWorkflowApprovalRequestedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowApprovalRequestedEvent type """
+    return (
+        ds.AutomationWorkflowApprovalRequestedEvent.approvalId,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientId,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientName,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientEmail,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientType,
+        ds.AutomationWorkflowApprovalRequestedEvent.channel,
+    )
+def list_trivial_user_fields_AutomationWorkflowApprovalRequestedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowApprovalRequestedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowApprovalRequestedEvent.approvalId,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientId,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientName,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientEmail,
+        ds.AutomationWorkflowApprovalRequestedEvent.recipientType,
+        ds.AutomationWorkflowApprovalRequestedEvent.channel,
+    )
+def list_trivial_fields_AutomationWorkflowApprovalDecidedEvent(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowApprovalDecidedEvent type """
+    return (
+        ds.AutomationWorkflowApprovalDecidedEvent.approvalId,
+        ds.AutomationWorkflowApprovalDecidedEvent.decision,
+        ds.AutomationWorkflowApprovalDecidedEvent.decidedById,
+        ds.AutomationWorkflowApprovalDecidedEvent.decidedByEmail,
+        ds.AutomationWorkflowApprovalDecidedEvent.reason,
+    )
+def list_trivial_user_fields_AutomationWorkflowApprovalDecidedEvent(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowApprovalDecidedEvent type accessible to USER role """
+    return (
+        ds.AutomationWorkflowApprovalDecidedEvent.approvalId,
+        ds.AutomationWorkflowApprovalDecidedEvent.decision,
+        ds.AutomationWorkflowApprovalDecidedEvent.decidedById,
+        ds.AutomationWorkflowApprovalDecidedEvent.decidedByEmail,
+        ds.AutomationWorkflowApprovalDecidedEvent.reason,
+    )
+
+# End of file: andromeda/nonpublic/graph/automation_workflow_service.proto
 
 # File: andromeda/nonpublic/graph/provider_service.proto
 def list_trivial_fields_ApplicationLicensing(ds: DSLSchema):
@@ -2241,6 +3153,7 @@ def list_trivial_fields_DataFreshness(ds: DSLSchema):
         ds.DataFreshness.lastAttemptAt,
         ds.DataFreshness.health,
         ds.DataFreshness.updating,
+        ds.DataFreshness.processingStartedAt,
     )
 def list_trivial_fields_DataSourceFreshness(ds: DSLSchema):
     """ List all trivial fields of the DataSourceFreshness type """
@@ -2265,6 +3178,7 @@ def list_trivial_fields_TenantDataFreshness(ds: DSLSchema):
         ds.TenantDataFreshness.sourcesTotal,
         ds.TenantDataFreshness.sourcesUpToDate,
         ds.TenantDataFreshness.sourcesNeedingAttention,
+        ds.TenantDataFreshness.processingStartedAt,
     )
 def list_trivial_fields_InventoryStatus(ds: DSLSchema):
     """ List all trivial fields of the InventoryStatus type """
@@ -2511,6 +3425,13 @@ def list_trivial_fields_ProvidersGroupedBySignificance(ds: DSLSchema):
         ds.ProvidersGroupedBySignificance.category,
         ds.ProvidersGroupedBySignificance.count,
     )
+def list_trivial_user_fields_ProvidersGroupedBySignificance(ds: DSLSchema):
+    """ List trivial fields of the ProvidersGroupedBySignificance type accessible to USER role """
+    return (
+        ds.ProvidersGroupedBySignificance.type,
+        ds.ProvidersGroupedBySignificance.category,
+        ds.ProvidersGroupedBySignificance.count,
+    )
 def list_trivial_fields_ProvidersGroupedByTier(ds: DSLSchema):
     """ List all trivial fields of the ProvidersGroupedByTier type """
     return (
@@ -2518,8 +3439,21 @@ def list_trivial_fields_ProvidersGroupedByTier(ds: DSLSchema):
         ds.ProvidersGroupedByTier.tierName,
         ds.ProvidersGroupedByTier.count,
     )
+def list_trivial_user_fields_ProvidersGroupedByTier(ds: DSLSchema):
+    """ List trivial fields of the ProvidersGroupedByTier type accessible to USER role """
+    return (
+        ds.ProvidersGroupedByTier.tierId,
+        ds.ProvidersGroupedByTier.tierName,
+        ds.ProvidersGroupedByTier.count,
+    )
 def list_trivial_fields_ProvidersGroupedByAuthType(ds: DSLSchema):
     """ List all trivial fields of the ProvidersGroupedByAuthType type """
+    return (
+        ds.ProvidersGroupedByAuthType.authType,
+        ds.ProvidersGroupedByAuthType.count,
+    )
+def list_trivial_user_fields_ProvidersGroupedByAuthType(ds: DSLSchema):
+    """ List trivial fields of the ProvidersGroupedByAuthType type accessible to USER role """
     return (
         ds.ProvidersGroupedByAuthType.authType,
         ds.ProvidersGroupedByAuthType.count,
@@ -2735,6 +3669,7 @@ def list_trivial_fields_ProviderAccessKeyData(ds: DSLSchema):
         ds.ProviderAccessKeyData.keyType,
         ds.ProviderAccessKeyData.expiresAt,
         ds.ProviderAccessKeyData.hasExpiry,
+        ds.ProviderAccessKeyData.expirySupported,
         ds.ProviderAccessKeyData.isMarkedForDecommissioning,
         ds.ProviderAccessKeyData.markedForDecommissioningAt,
         ds.ProviderAccessKeyData.deactivatedAt,
@@ -2756,6 +3691,7 @@ def list_trivial_user_fields_ProviderAccessKeyData(ds: DSLSchema):
         ds.ProviderAccessKeyData.keyType,
         ds.ProviderAccessKeyData.expiresAt,
         ds.ProviderAccessKeyData.hasExpiry,
+        ds.ProviderAccessKeyData.expirySupported,
         ds.ProviderAccessKeyData.isMarkedForDecommissioning,
         ds.ProviderAccessKeyData.markedForDecommissioningAt,
         ds.ProviderAccessKeyData.deactivatedAt,
@@ -2782,8 +3718,21 @@ def list_trivial_fields_ProvidersGroupedByCategoryAndType(ds: DSLSchema):
         ds.ProvidersGroupedByCategoryAndType.category,
         ds.ProvidersGroupedByCategoryAndType.count,
     )
+def list_trivial_user_fields_ProvidersGroupedByCategoryAndType(ds: DSLSchema):
+    """ List trivial fields of the ProvidersGroupedByCategoryAndType type accessible to USER role """
+    return (
+        ds.ProvidersGroupedByCategoryAndType.type,
+        ds.ProvidersGroupedByCategoryAndType.category,
+        ds.ProvidersGroupedByCategoryAndType.count,
+    )
 def list_trivial_fields_ProvidersGroupedByCategory(ds: DSLSchema):
     """ List all trivial fields of the ProvidersGroupedByCategory type """
+    return (
+        ds.ProvidersGroupedByCategory.category,
+        ds.ProvidersGroupedByCategory.count,
+    )
+def list_trivial_user_fields_ProvidersGroupedByCategory(ds: DSLSchema):
+    """ List trivial fields of the ProvidersGroupedByCategory type accessible to USER role """
     return (
         ds.ProvidersGroupedByCategory.category,
         ds.ProvidersGroupedByCategory.count,
@@ -2895,6 +3844,10 @@ def list_trivial_fields_ConfiguredAssignmentsGroupedByRoleName(ds: DSLSchema):
         ds.ConfiguredAssignmentsGroupedByRoleName.roleName,
         ds.ConfiguredAssignmentsGroupedByRoleName.roleId,
         ds.ConfiguredAssignmentsGroupedByRoleName.count,
+    )
+def list_trivial_fields_GroupEffectiveAssignmentsSummary(ds: DSLSchema):
+    """ List all trivial fields of the GroupEffectiveAssignmentsSummary type """
+    return (
     )
 def list_trivial_fields_ConfiguredAssignmentsSummary(ds: DSLSchema):
     """ List all trivial fields of the ConfiguredAssignmentsSummary type """
@@ -3797,6 +4750,12 @@ def list_trivial_fields_ServiceIdentityProviderData(ds: DSLSchema):
         ds.ServiceIdentityProviderData.authType,
         ds.ServiceIdentityProviderData.activityCount,
         ds.ServiceIdentityProviderData.lastActivityAt,
+        ds.ServiceIdentityProviderData.userResolvedAssignmentsCount,
+    )
+def list_trivial_user_fields_ServiceIdentityProviderData(ds: DSLSchema):
+    """ List trivial fields of the ServiceIdentityProviderData type accessible to USER role """
+    return (
+        ds.ServiceIdentityProviderData.userResolvedAssignmentsCount,
     )
 def list_trivial_fields_ServiceIdentityResolvedAssignmentsData(ds: DSLSchema):
     """ List all trivial fields of the ServiceIdentityResolvedAssignmentsData type """
@@ -3954,6 +4913,11 @@ def list_trivial_fields_KubernetesServiceIdentity(ds: DSLSchema):
     return (
         ds.KubernetesServiceIdentity.subType,
     )
+def list_trivial_fields_SalesforceServiceIdentity(ds: DSLSchema):
+    """ List all trivial fields of the SalesforceServiceIdentity type """
+    return (
+        ds.SalesforceServiceIdentity.subType,
+    )
 def list_trivial_fields_AgentServiceIdentity(ds: DSLSchema):
     """ List all trivial fields of the AgentServiceIdentity type """
     return (
@@ -4040,6 +5004,11 @@ def list_trivial_fields_ServiceIdentityRiskFactors(ds: DSLSchema):
 def list_trivial_fields_ServiceIdentitiesSummary(ds: DSLSchema):
     """ List all trivial fields of the ServiceIdentitiesSummary type """
     return (
+    )
+def list_trivial_fields_ServiceIdentitiesWithInsightsSummary(ds: DSLSchema):
+    """ List all trivial fields of the ServiceIdentitiesWithInsightsSummary type """
+    return (
+        ds.ServiceIdentitiesWithInsightsSummary.count,
     )
 def list_trivial_fields_ServiceIdentitiesGroupedByType(ds: DSLSchema):
     """ List all trivial fields of the ServiceIdentitiesGroupedByType type """
@@ -4818,6 +5787,12 @@ def list_trivial_fields_AgentBlueprintPrincipal(ds: DSLSchema):
         ds.AgentBlueprintPrincipal.name,
         ds.AgentBlueprintPrincipal.platform,
         ds.AgentBlueprintPrincipal.externalId,
+    )
+def list_trivial_user_fields_AgentBlueprintPrincipal(ds: DSLSchema):
+    """ List trivial fields of the AgentBlueprintPrincipal type accessible to USER role """
+    return (
+        ds.AgentBlueprintPrincipal.id,
+        ds.AgentBlueprintPrincipal.name,
     )
 def list_trivial_fields_SponsoredAgentsPrincipal(ds: DSLSchema):
     """ List all trivial fields of the SponsoredAgentsPrincipal type """
@@ -6134,6 +7109,7 @@ def list_trivial_fields_IdentityProviderData(ds: DSLSchema):
         ds.IdentityProviderData.providerState,
         ds.IdentityProviderData.activityCount,
         ds.IdentityProviderData.lastActivityAt,
+        ds.IdentityProviderData.userResolvedAssignmentsCount,
         ds.IdentityProviderData.accessTypes,
         ds.IdentityProviderData.isUnrestrictedApp,
         ds.IdentityProviderData.adDomain,
@@ -6147,6 +7123,7 @@ def list_trivial_user_fields_IdentityProviderData(ds: DSLSchema):
         ds.IdentityProviderData.type,
         ds.IdentityProviderData.providerCategory,
         ds.IdentityProviderData.blastRisk,
+        ds.IdentityProviderData.userResolvedAssignmentsCount,
     )
 def list_trivial_fields_IdentityProviderMembersMetadata(ds: DSLSchema):
     """ List all trivial fields of the IdentityProviderMembersMetadata type """
@@ -6389,6 +7366,7 @@ def list_trivial_fields_AccessKeyData(ds: DSLSchema):
         ds.AccessKeyData.deactivatedAt,
         ds.AccessKeyData.identityOriginType,
         ds.AccessKeyData.keyType,
+        ds.AccessKeyData.expirySupported,
     )
 def list_trivial_user_fields_AccessKeyData(ds: DSLSchema):
     """ List trivial fields of the AccessKeyData type accessible to USER role """
@@ -6404,6 +7382,7 @@ def list_trivial_user_fields_AccessKeyData(ds: DSLSchema):
         ds.AccessKeyData.isMarkedForDecommissioning,
         ds.AccessKeyData.markedForDecommissioningAt,
         ds.AccessKeyData.deactivatedAt,
+        ds.AccessKeyData.expirySupported,
     )
 def list_trivial_fields_KeyRiskData(ds: DSLSchema):
     """ List all trivial fields of the KeyRiskData type """
@@ -6542,12 +7521,28 @@ def list_trivial_fields_ProviderOwnershipSummary(ds: DSLSchema):
         ds.ProviderOwnershipSummary.name,
         ds.ProviderOwnershipSummary.type,
     )
+def list_trivial_user_fields_ProviderOwnershipSummary(ds: DSLSchema):
+    """ List trivial fields of the ProviderOwnershipSummary type accessible to USER role """
+    return (
+        ds.ProviderOwnershipSummary.id,
+        ds.ProviderOwnershipSummary.name,
+        ds.ProviderOwnershipSummary.type,
+    )
 def list_trivial_fields_IdentityProvidersSummary(ds: DSLSchema):
     """ List all trivial fields of the IdentityProvidersSummary type """
     return (
     )
 def list_trivial_fields_AccountOwnershipSummary(ds: DSLSchema):
     """ List all trivial fields of the AccountOwnershipSummary type """
+    return (
+        ds.AccountOwnershipSummary.accountId,
+        ds.AccountOwnershipSummary.accountName,
+        ds.AccountOwnershipSummary.providerId,
+        ds.AccountOwnershipSummary.providerName,
+        ds.AccountOwnershipSummary.providerType,
+    )
+def list_trivial_user_fields_AccountOwnershipSummary(ds: DSLSchema):
+    """ List trivial fields of the AccountOwnershipSummary type accessible to USER role """
     return (
         ds.AccountOwnershipSummary.accountId,
         ds.AccountOwnershipSummary.accountName,
@@ -6824,6 +7819,7 @@ def list_trivial_fields_AccessRequestAgentStepupData(ds: DSLSchema):
         ds.AccessRequestAgentStepupData.agentId,
         ds.AccessRequestAgentStepupData.subjectUserId,
         ds.AccessRequestAgentStepupData.subjectUserGroupId,
+        ds.AccessRequestAgentStepupData.agentBlueprintId,
     )
 def list_trivial_user_fields_AccessRequestAgentStepupData(ds: DSLSchema):
     """ List trivial fields of the AccessRequestAgentStepupData type accessible to USER role """
@@ -6833,6 +7829,7 @@ def list_trivial_user_fields_AccessRequestAgentStepupData(ds: DSLSchema):
         ds.AccessRequestAgentStepupData.agentId,
         ds.AccessRequestAgentStepupData.subjectUserId,
         ds.AccessRequestAgentStepupData.subjectUserGroupId,
+        ds.AccessRequestAgentStepupData.agentBlueprintId,
     )
 def list_trivial_fields_AccessRequestAgentStepupPolicy(ds: DSLSchema):
     """ List all trivial fields of the AccessRequestAgentStepupPolicy type """
@@ -7404,6 +8401,28 @@ def list_trivial_user_fields_Identity(ds: DSLSchema):
         ds.Identity.staleReason,
         ds.Identity.identityDeleted,
     )
+def list_trivial_fields_IdentityInternalMetadata(ds: DSLSchema):
+    """ List all trivial fields of the IdentityInternalMetadata type """
+    return (
+        ds.IdentityInternalMetadata.isManager,
+        ds.IdentityInternalMetadata.highExternalRiskOccurrences,
+        ds.IdentityInternalMetadata.keysCount,
+        ds.IdentityInternalMetadata.keysRotationPastDueCount,
+        ds.IdentityInternalMetadata.hasEnabledKey,
+        ds.IdentityInternalMetadata.hasDeactivatedKey,
+        ds.IdentityInternalMetadata.hasExpiredKey,
+        ds.IdentityInternalMetadata.hasNoExpiryKey,
+        ds.IdentityInternalMetadata.hasKeyExpiringLessThan14Days,
+        ds.IdentityInternalMetadata.hasKeyExpiring1430Days,
+        ds.IdentityInternalMetadata.hasKeyExpiring3090Days,
+        ds.IdentityInternalMetadata.hasKeyExpiring90DaysPlus,
+        ds.IdentityInternalMetadata.accessKeysCappedCount,
+        ds.IdentityInternalMetadata.userDomain,
+        ds.IdentityInternalMetadata.managerIds,
+        ds.IdentityInternalMetadata.providerIds,
+        ds.IdentityInternalMetadata.providerCategories,
+        ds.IdentityInternalMetadata.managerChainIds,
+    )
 def list_trivial_fields_UserAttributeEntry(ds: DSLSchema):
     """ List all trivial fields of the UserAttributeEntry type """
     return (
@@ -7451,6 +8470,26 @@ def list_trivial_user_fields_UserAttributeKeyEntry(ds: DSLSchema):
     """ List trivial fields of the UserAttributeKeyEntry type accessible to USER role """
     return (
         ds.UserAttributeKeyEntry.key,
+    )
+def list_trivial_fields_UserAttributeValueCount(ds: DSLSchema):
+    """ List all trivial fields of the UserAttributeValueCount type """
+    return (
+        ds.UserAttributeValueCount.value,
+        ds.UserAttributeValueCount.identityCount,
+    )
+def list_trivial_user_fields_UserAttributeValueCount(ds: DSLSchema):
+    """ List trivial fields of the UserAttributeValueCount type accessible to USER role """
+    return (
+        ds.UserAttributeValueCount.value,
+        ds.UserAttributeValueCount.identityCount,
+    )
+def list_trivial_fields_UserAttributeValueCountEdge(ds: DSLSchema):
+    """ List all trivial fields of the UserAttributeValueCountEdge type """
+    return (
+    )
+def list_trivial_fields_UserAttributeValueCountsConnection(ds: DSLSchema):
+    """ List all trivial fields of the UserAttributeValueCountsConnection type """
+    return (
     )
 def list_trivial_fields_UserAttributeKeyEdge(ds: DSLSchema):
     """ List all trivial fields of the UserAttributeKeyEdge type """
@@ -7589,6 +8628,7 @@ def list_trivial_fields_KeysMetadataBucketSummary(ds: DSLSchema):
         ds.KeysMetadataBucketSummary.totalKeys,
         ds.KeysMetadataBucketSummary.totalExpiryKeysCount,
         ds.KeysMetadataBucketSummary.noExpiryKeysCount,
+        ds.KeysMetadataBucketSummary.expiryNotSupportedKeysCount,
     )
 def list_trivial_user_fields_KeysMetadataBucketSummary(ds: DSLSchema):
     """ List trivial fields of the KeysMetadataBucketSummary type accessible to USER role """
@@ -7596,6 +8636,7 @@ def list_trivial_user_fields_KeysMetadataBucketSummary(ds: DSLSchema):
         ds.KeysMetadataBucketSummary.totalKeys,
         ds.KeysMetadataBucketSummary.totalExpiryKeysCount,
         ds.KeysMetadataBucketSummary.noExpiryKeysCount,
+        ds.KeysMetadataBucketSummary.expiryNotSupportedKeysCount,
     )
 def list_trivial_fields_PoliciesSummary(ds: DSLSchema):
     """ List all trivial fields of the PoliciesSummary type """
@@ -7608,8 +8649,21 @@ def list_trivial_fields_IdentityProvidersGroupedByType(ds: DSLSchema):
         ds.IdentityProvidersGroupedByType.category,
         ds.IdentityProvidersGroupedByType.count,
     )
+def list_trivial_user_fields_IdentityProvidersGroupedByType(ds: DSLSchema):
+    """ List trivial fields of the IdentityProvidersGroupedByType type accessible to USER role """
+    return (
+        ds.IdentityProvidersGroupedByType.type,
+        ds.IdentityProvidersGroupedByType.category,
+        ds.IdentityProvidersGroupedByType.count,
+    )
 def list_trivial_fields_IdentityGroupedByRiskLevel(ds: DSLSchema):
     """ List all trivial fields of the IdentityGroupedByRiskLevel type """
+    return (
+        ds.IdentityGroupedByRiskLevel.riskLevel,
+        ds.IdentityGroupedByRiskLevel.count,
+    )
+def list_trivial_user_fields_IdentityGroupedByRiskLevel(ds: DSLSchema):
+    """ List trivial fields of the IdentityGroupedByRiskLevel type accessible to USER role """
     return (
         ds.IdentityGroupedByRiskLevel.riskLevel,
         ds.IdentityGroupedByRiskLevel.count,
@@ -8308,6 +9362,15 @@ def list_trivial_fields_Bucket(ds: DSLSchema):
         ds.Bucket.count,
         ds.Bucket.percentage,
     )
+def list_trivial_user_fields_Bucket(ds: DSLSchema):
+    """ List trivial fields of the Bucket type accessible to USER role """
+    return (
+        ds.Bucket.rangeLabel,
+        ds.Bucket.lowerBound,
+        ds.Bucket.upperBound,
+        ds.Bucket.count,
+        ds.Bucket.percentage,
+    )
 def list_trivial_fields_GroupsMetadataBucketSummaryData(ds: DSLSchema):
     """ List all trivial fields of the GroupsMetadataBucketSummaryData type """
     return (
@@ -8938,6 +10001,7 @@ def list_trivial_user_fields_Campaign(ds: DSLSchema):
         ds.Campaign.name,
         ds.Campaign.description,
         ds.Campaign.targetCompletionTime,
+        ds.Campaign.snapshotCreationTime,
         ds.Campaign.stateTransitionedAt,
         ds.Campaign.scheduledStart,
     )
@@ -8971,6 +10035,14 @@ def list_trivial_fields_CampaignReviewerEdge(ds: DSLSchema):
 def list_trivial_fields_AccessReviewerCampaignSummary(ds: DSLSchema):
     """ List all trivial fields of the AccessReviewerCampaignSummary type """
     return (
+        ds.AccessReviewerCampaignSummary.identitiesReviewedCount,
+        ds.AccessReviewerCampaignSummary.identitiesWithAccessFlaggedForReviewCount,
+    )
+def list_trivial_user_fields_AccessReviewerCampaignSummary(ds: DSLSchema):
+    """ List trivial fields of the AccessReviewerCampaignSummary type accessible to USER role """
+    return (
+        ds.AccessReviewerCampaignSummary.identitiesReviewedCount,
+        ds.AccessReviewerCampaignSummary.identitiesWithAccessFlaggedForReviewCount,
     )
 def list_trivial_fields_CampaignReviewersGroupedByStatus(ds: DSLSchema):
     """ List all trivial fields of the CampaignReviewersGroupedByStatus type """
@@ -11271,6 +12343,15 @@ def list_trivial_fields_PrincipalTypeMatch(ds: DSLSchema):
     return (
         ds.PrincipalTypeMatch.principalTypes,
     )
+def list_trivial_fields_IdentityTypeMatch(ds: DSLSchema):
+    """ List all trivial fields of the IdentityTypeMatch type """
+    return (
+    )
+def list_trivial_fields_IdentityTypeSelection(ds: DSLSchema):
+    """ List all trivial fields of the IdentityTypeSelection type """
+    return (
+        ds.IdentityTypeSelection.identityType,
+    )
 def list_trivial_fields_IdentityMatch(ds: DSLSchema):
     """ List all trivial fields of the IdentityMatch type """
     return (
@@ -11337,6 +12418,216 @@ def list_trivial_fields_UserMatch(ds: DSLSchema):
     )
 
 # End of file: andromeda/api/models/config/match.proto
+
+# File: andromeda/api/models/config/automation_workflow.proto
+def list_trivial_fields_AutomationWorkflowType(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowType type """
+    return (
+        ds.AutomationWorkflowType.kind,
+    )
+def list_trivial_user_fields_AutomationWorkflowType(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowType type accessible to USER role """
+    return (
+        ds.AutomationWorkflowType.kind,
+    )
+def list_trivial_fields_AutomationWorkflowField(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowField type """
+    return (
+        ds.AutomationWorkflowField.name,
+        ds.AutomationWorkflowField.required,
+        ds.AutomationWorkflowField.description,
+        ds.AutomationWorkflowField.sensitive,
+    )
+def list_trivial_user_fields_AutomationWorkflowField(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowField type accessible to USER role """
+    return (
+        ds.AutomationWorkflowField.name,
+        ds.AutomationWorkflowField.required,
+        ds.AutomationWorkflowField.description,
+        ds.AutomationWorkflowField.sensitive,
+    )
+def list_trivial_fields_AutomationWorkflowInput(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowInput type """
+    return (
+        ds.AutomationWorkflowInput.name,
+        ds.AutomationWorkflowInput.required,
+        ds.AutomationWorkflowInput.defaultJson,
+        ds.AutomationWorkflowInput.label,
+        ds.AutomationWorkflowInput.helpText,
+        ds.AutomationWorkflowInput.options,
+        ds.AutomationWorkflowInput.sensitive,
+    )
+def list_trivial_user_fields_AutomationWorkflowInput(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowInput type accessible to USER role """
+    return (
+        ds.AutomationWorkflowInput.name,
+        ds.AutomationWorkflowInput.required,
+        ds.AutomationWorkflowInput.defaultJson,
+        ds.AutomationWorkflowInput.label,
+        ds.AutomationWorkflowInput.helpText,
+        ds.AutomationWorkflowInput.options,
+        ds.AutomationWorkflowInput.sensitive,
+    )
+def list_trivial_fields_AutomationWorkflowOutput(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowOutput type """
+    return (
+        ds.AutomationWorkflowOutput.name,
+        ds.AutomationWorkflowOutput.description,
+        ds.AutomationWorkflowOutput.sensitive,
+    )
+def list_trivial_user_fields_AutomationWorkflowOutput(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowOutput type accessible to USER role """
+    return (
+        ds.AutomationWorkflowOutput.name,
+        ds.AutomationWorkflowOutput.description,
+        ds.AutomationWorkflowOutput.sensitive,
+    )
+def list_trivial_fields_AutomationWorkflowValue(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowValue type """
+    return (
+        ds.AutomationWorkflowValue.literalJson,
+        ds.AutomationWorkflowValue.ref,
+        ds.AutomationWorkflowValue.template,
+        ds.AutomationWorkflowValue.expr,
+    )
+def list_trivial_user_fields_AutomationWorkflowValue(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowValue type accessible to USER role """
+    return (
+        ds.AutomationWorkflowValue.literalJson,
+        ds.AutomationWorkflowValue.ref,
+        ds.AutomationWorkflowValue.template,
+        ds.AutomationWorkflowValue.expr,
+    )
+def list_trivial_fields_AutomationWorkflowDuration(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowDuration type """
+    return (
+        ds.AutomationWorkflowDuration.value,
+        ds.AutomationWorkflowDuration.unit,
+    )
+def list_trivial_user_fields_AutomationWorkflowDuration(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowDuration type accessible to USER role """
+    return (
+        ds.AutomationWorkflowDuration.value,
+        ds.AutomationWorkflowDuration.unit,
+    )
+def list_trivial_fields_AutomationWorkflowAction(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowAction type """
+    return (
+        ds.AutomationWorkflowAction.action,
+        ds.AutomationWorkflowAction.onFailure,
+    )
+def list_trivial_user_fields_AutomationWorkflowAction(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowAction type accessible to USER role """
+    return (
+        ds.AutomationWorkflowAction.action,
+        ds.AutomationWorkflowAction.onFailure,
+    )
+def list_trivial_fields_AutomationWorkflowActionInput(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionInput type """
+    return (
+        ds.AutomationWorkflowActionInput.name,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionInput(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionInput type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionInput.name,
+    )
+def list_trivial_fields_AutomationWorkflowCondition(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowCondition type """
+    return (
+        ds.AutomationWorkflowCondition.attribute,
+        ds.AutomationWorkflowCondition.operator,
+    )
+def list_trivial_user_fields_AutomationWorkflowCondition(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowCondition type accessible to USER role """
+    return (
+        ds.AutomationWorkflowCondition.attribute,
+        ds.AutomationWorkflowCondition.operator,
+    )
+def list_trivial_fields_AutomationWorkflowConditionGroup(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowConditionGroup type """
+    return (
+        ds.AutomationWorkflowConditionGroup.match,
+        ds.AutomationWorkflowConditionGroup.expr,
+    )
+def list_trivial_user_fields_AutomationWorkflowConditionGroup(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowConditionGroup type accessible to USER role """
+    return (
+        ds.AutomationWorkflowConditionGroup.match,
+        ds.AutomationWorkflowConditionGroup.expr,
+    )
+def list_trivial_fields_AutomationWorkflowWait(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowWait type """
+    return (
+        ds.AutomationWorkflowWait.continueOnTimeout,
+    )
+def list_trivial_user_fields_AutomationWorkflowWait(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowWait type accessible to USER role """
+    return (
+        ds.AutomationWorkflowWait.continueOnTimeout,
+    )
+def list_trivial_fields_AutomationWorkflowActionSpec(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionSpec type """
+    return (
+        ds.AutomationWorkflowActionSpec.action,
+        ds.AutomationWorkflowActionSpec.version,
+        ds.AutomationWorkflowActionSpec.kind,
+        ds.AutomationWorkflowActionSpec.displayName,
+        ds.AutomationWorkflowActionSpec.description,
+        ds.AutomationWorkflowActionSpec.category,
+        ds.AutomationWorkflowActionSpec.supportsDryRun,
+        ds.AutomationWorkflowActionSpec.isCheck,
+        ds.AutomationWorkflowActionSpec.changesResources,
+        ds.AutomationWorkflowActionSpec.providerTypes,
+        ds.AutomationWorkflowActionSpec.maxAttempts,
+        ds.AutomationWorkflowActionSpec.timeoutSeconds,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionSpec(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionSpec type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionSpec.action,
+        ds.AutomationWorkflowActionSpec.version,
+        ds.AutomationWorkflowActionSpec.kind,
+        ds.AutomationWorkflowActionSpec.displayName,
+        ds.AutomationWorkflowActionSpec.description,
+        ds.AutomationWorkflowActionSpec.category,
+        ds.AutomationWorkflowActionSpec.supportsDryRun,
+        ds.AutomationWorkflowActionSpec.isCheck,
+        ds.AutomationWorkflowActionSpec.changesResources,
+        ds.AutomationWorkflowActionSpec.providerTypes,
+        ds.AutomationWorkflowActionSpec.maxAttempts,
+        ds.AutomationWorkflowActionSpec.timeoutSeconds,
+    )
+def list_trivial_fields_AutomationWorkflowActionErrorSpec(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowActionErrorSpec type """
+    return (
+        ds.AutomationWorkflowActionErrorSpec.code,
+        ds.AutomationWorkflowActionErrorSpec.summary,
+        ds.AutomationWorkflowActionErrorSpec.remediation,
+        ds.AutomationWorkflowActionErrorSpec.retryable,
+    )
+def list_trivial_user_fields_AutomationWorkflowActionErrorSpec(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowActionErrorSpec type accessible to USER role """
+    return (
+        ds.AutomationWorkflowActionErrorSpec.code,
+        ds.AutomationWorkflowActionErrorSpec.summary,
+        ds.AutomationWorkflowActionErrorSpec.remediation,
+        ds.AutomationWorkflowActionErrorSpec.retryable,
+    )
+def list_trivial_fields_AutomationWorkflowHttpHeader(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowHttpHeader type """
+    return (
+        ds.AutomationWorkflowHttpHeader.name,
+        ds.AutomationWorkflowHttpHeader.value,
+    )
+def list_trivial_user_fields_AutomationWorkflowHttpHeader(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowHttpHeader type accessible to USER role """
+    return (
+        ds.AutomationWorkflowHttpHeader.name,
+        ds.AutomationWorkflowHttpHeader.value,
+    )
+
+# End of file: andromeda/api/models/config/automation_workflow.proto
 
 # File: andromeda/api/models/config/ui_view_options.proto
 def list_trivial_fields_UiListViewOptions(ds: DSLSchema):
@@ -11535,6 +12826,60 @@ def list_trivial_user_fields_AccessRequestProvisioningDetails(ds: DSLSchema):
         ds.AccessRequestProvisioningDetails.deprovisionRetryCount,
         ds.AccessRequestProvisioningDetails.lastDeprovisionRetryAt,
     )
+def list_trivial_fields_AccessRequestItsmTicket(ds: DSLSchema):
+    """ List all trivial fields of the AccessRequestItsmTicket type """
+    return (
+        ds.AccessRequestItsmTicket.ticketId,
+        ds.AccessRequestItsmTicket.url,
+        ds.AccessRequestItsmTicket.itsmProfileId,
+        ds.AccessRequestItsmTicket.itsmStatus,
+        ds.AccessRequestItsmTicket.status,
+        ds.AccessRequestItsmTicket.createdAt,
+        ds.AccessRequestItsmTicket.resolvedAt,
+        ds.AccessRequestItsmTicket.overriddenByUserId,
+        ds.AccessRequestItsmTicket.overrideReason,
+        ds.AccessRequestItsmTicket.lastCheckedAt,
+        ds.AccessRequestItsmTicket.lastError,
+        ds.AccessRequestItsmTicket.lastErrorAt,
+        ds.AccessRequestItsmTicket.closeRequestedAt,
+        ds.AccessRequestItsmTicket.closeReason,
+    )
+def list_trivial_user_fields_AccessRequestItsmTicket(ds: DSLSchema):
+    """ List trivial fields of the AccessRequestItsmTicket type accessible to USER role """
+    return (
+        ds.AccessRequestItsmTicket.ticketId,
+        ds.AccessRequestItsmTicket.url,
+        ds.AccessRequestItsmTicket.itsmProfileId,
+        ds.AccessRequestItsmTicket.itsmStatus,
+        ds.AccessRequestItsmTicket.status,
+        ds.AccessRequestItsmTicket.createdAt,
+        ds.AccessRequestItsmTicket.resolvedAt,
+        ds.AccessRequestItsmTicket.overriddenByUserId,
+        ds.AccessRequestItsmTicket.overrideReason,
+        ds.AccessRequestItsmTicket.lastCheckedAt,
+        ds.AccessRequestItsmTicket.lastError,
+        ds.AccessRequestItsmTicket.lastErrorAt,
+        ds.AccessRequestItsmTicket.closeRequestedAt,
+        ds.AccessRequestItsmTicket.closeReason,
+    )
+def list_trivial_fields_TicketAccessResult(ds: DSLSchema):
+    """ List all trivial fields of the TicketAccessResult type """
+    return (
+        ds.TicketAccessResult.externalAccessId,
+        ds.TicketAccessResult.performedAt,
+        ds.TicketAccessResult.outcome,
+        ds.TicketAccessResult.error,
+        ds.TicketAccessResult.performedBy,
+    )
+def list_trivial_user_fields_TicketAccessResult(ds: DSLSchema):
+    """ List trivial fields of the TicketAccessResult type accessible to USER role """
+    return (
+        ds.TicketAccessResult.externalAccessId,
+        ds.TicketAccessResult.performedAt,
+        ds.TicketAccessResult.outcome,
+        ds.TicketAccessResult.error,
+        ds.TicketAccessResult.performedBy,
+    )
 def list_trivial_fields_AccessRequestProvisioningCredentials(ds: DSLSchema):
     """ List all trivial fields of the AccessRequestProvisioningCredentials type """
     return (
@@ -11560,12 +12905,14 @@ def list_trivial_fields_AccessKeyCredentials(ds: DSLSchema):
     return (
         ds.AccessKeyCredentials.accessKeyId,
         ds.AccessKeyCredentials.nhiLogin,
+        ds.AccessKeyCredentials.secretRef,
     )
 def list_trivial_user_fields_AccessKeyCredentials(ds: DSLSchema):
     """ List trivial fields of the AccessKeyCredentials type accessible to USER role """
     return (
         ds.AccessKeyCredentials.accessKeyId,
         ds.AccessKeyCredentials.nhiLogin,
+        ds.AccessKeyCredentials.secretRef,
     )
 def list_trivial_fields_AccessRequestProvisioningRole(ds: DSLSchema):
     """ List all trivial fields of the AccessRequestProvisioningRole type """
@@ -11677,6 +13024,68 @@ def list_trivial_user_fields_JitSessionAnalysis(ds: DSLSchema):
     )
 
 # End of file: andromeda/api/models/config/jit_transaction.proto
+
+# File: andromeda/api/models/config/automation_workflow_execution.proto
+def list_trivial_fields_AutomationWorkflowTriggeredBy(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowTriggeredBy type """
+    return (
+        ds.AutomationWorkflowTriggeredBy.callerType,
+        ds.AutomationWorkflowTriggeredBy.callerId,
+    )
+def list_trivial_user_fields_AutomationWorkflowTriggeredBy(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowTriggeredBy type accessible to USER role """
+    return (
+        ds.AutomationWorkflowTriggeredBy.callerType,
+        ds.AutomationWorkflowTriggeredBy.callerId,
+    )
+def list_trivial_fields_AutomationWorkflowExecutionError(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowExecutionError type """
+    return (
+        ds.AutomationWorkflowExecutionError.stepPath,
+        ds.AutomationWorkflowExecutionError.attempt,
+        ds.AutomationWorkflowExecutionError.code,
+        ds.AutomationWorkflowExecutionError.category,
+        ds.AutomationWorkflowExecutionError.summary,
+        ds.AutomationWorkflowExecutionError.remediation,
+        ds.AutomationWorkflowExecutionError.retryable,
+        ds.AutomationWorkflowExecutionError.trailStep,
+        ds.AutomationWorkflowExecutionError.technicalMessage,
+    )
+def list_trivial_user_fields_AutomationWorkflowExecutionError(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowExecutionError type accessible to USER role """
+    return (
+        ds.AutomationWorkflowExecutionError.stepPath,
+        ds.AutomationWorkflowExecutionError.attempt,
+        ds.AutomationWorkflowExecutionError.code,
+        ds.AutomationWorkflowExecutionError.category,
+        ds.AutomationWorkflowExecutionError.summary,
+        ds.AutomationWorkflowExecutionError.remediation,
+        ds.AutomationWorkflowExecutionError.retryable,
+        ds.AutomationWorkflowExecutionError.trailStep,
+        ds.AutomationWorkflowExecutionError.technicalMessage,
+    )
+def list_trivial_fields_AutomationWorkflowTrailStep(ds: DSLSchema):
+    """ List all trivial fields of the AutomationWorkflowTrailStep type """
+    return (
+        ds.AutomationWorkflowTrailStep.step,
+        ds.AutomationWorkflowTrailStep.status,
+        ds.AutomationWorkflowTrailStep.resourceType,
+        ds.AutomationWorkflowTrailStep.resourceId,
+        ds.AutomationWorkflowTrailStep.occurredAt,
+        ds.AutomationWorkflowTrailStep.errorCode,
+    )
+def list_trivial_user_fields_AutomationWorkflowTrailStep(ds: DSLSchema):
+    """ List trivial fields of the AutomationWorkflowTrailStep type accessible to USER role """
+    return (
+        ds.AutomationWorkflowTrailStep.step,
+        ds.AutomationWorkflowTrailStep.status,
+        ds.AutomationWorkflowTrailStep.resourceType,
+        ds.AutomationWorkflowTrailStep.resourceId,
+        ds.AutomationWorkflowTrailStep.occurredAt,
+        ds.AutomationWorkflowTrailStep.errorCode,
+    )
+
+# End of file: andromeda/api/models/config/automation_workflow_execution.proto
 
 # File: andromeda/api/models/config/schedule.proto
 def list_trivial_fields_ReccurenceSettings(ds: DSLSchema):
@@ -11828,12 +13237,14 @@ def list_trivial_fields_AccessManagementCapabilities(ds: DSLSchema):
         ds.AccessManagementCapabilities.suportedEligibilityTypes,
         ds.AccessManagementCapabilities.sessionSummarySupported,
         ds.AccessManagementCapabilities.allowAllResourcesInResourcesetSupported,
+        ds.AccessManagementCapabilities.supportedConnectorModes,
     )
 def list_trivial_user_fields_AccessManagementCapabilities(ds: DSLSchema):
     """ List trivial fields of the AccessManagementCapabilities type accessible to USER role """
     return (
         ds.AccessManagementCapabilities.accessManagementSupported,
         ds.AccessManagementCapabilities.allowAllResourcesInResourcesetSupported,
+        ds.AccessManagementCapabilities.supportedConnectorModes,
     )
 def list_trivial_fields_SupportedEligibilityConfigurationByType(ds: DSLSchema):
     """ List all trivial fields of the SupportedEligibilityConfigurationByType type """
@@ -11956,6 +13367,44 @@ def list_trivial_user_fields_ProviderFeatures(ds: DSLSchema):
         ds.ProviderFeatures.scopeTemplateSupported,
         ds.ProviderFeatures.scopeTemplateLabel,
     )
+def list_trivial_fields_ObservationCapabilities(ds: DSLSchema):
+    """ List all trivial fields of the ObservationCapabilities type """
+    return (
+        ds.ObservationCapabilities.supportedConnectorModes,
+        ds.ObservationCapabilities.baseIam,
+        ds.ObservationCapabilities.agentsSupported,
+    )
+def list_trivial_user_fields_ObservationCapabilities(ds: DSLSchema):
+    """ List trivial fields of the ObservationCapabilities type accessible to USER role """
+    return (
+        ds.ObservationCapabilities.supportedConnectorModes,
+        ds.ObservationCapabilities.baseIam,
+        ds.ObservationCapabilities.agentsSupported,
+    )
+def list_trivial_fields_UserLifecycleCapabilities(ds: DSLSchema):
+    """ List all trivial fields of the UserLifecycleCapabilities type """
+    return (
+        ds.UserLifecycleCapabilities.userLifecycleSupported,
+        ds.UserLifecycleCapabilities.supportedConnectorModes,
+    )
+def list_trivial_user_fields_UserLifecycleCapabilities(ds: DSLSchema):
+    """ List trivial fields of the UserLifecycleCapabilities type accessible to USER role """
+    return (
+        ds.UserLifecycleCapabilities.userLifecycleSupported,
+        ds.UserLifecycleCapabilities.supportedConnectorModes,
+    )
+def list_trivial_fields_KeyLifecycleCapabilities(ds: DSLSchema):
+    """ List all trivial fields of the KeyLifecycleCapabilities type """
+    return (
+        ds.KeyLifecycleCapabilities.keyLifecycleSupported,
+        ds.KeyLifecycleCapabilities.supportedConnectorModes,
+    )
+def list_trivial_user_fields_KeyLifecycleCapabilities(ds: DSLSchema):
+    """ List trivial fields of the KeyLifecycleCapabilities type accessible to USER role """
+    return (
+        ds.KeyLifecycleCapabilities.keyLifecycleSupported,
+        ds.KeyLifecycleCapabilities.supportedConnectorModes,
+    )
 def list_trivial_fields_NhiTypeSubTypeInfo(ds: DSLSchema):
     """ List all trivial fields of the NhiTypeSubTypeInfo type """
     return (
@@ -12045,12 +13494,14 @@ def list_trivial_fields_NhiFeaturesData(ds: DSLSchema):
         ds.NhiFeaturesData.originScopes,
         ds.NhiFeaturesData.subtypesSupported,
         ds.NhiFeaturesData.nhiLifecycleSupported,
+        ds.NhiFeaturesData.supportedConnectorModes,
     )
 def list_trivial_user_fields_NhiFeaturesData(ds: DSLSchema):
     """ List trivial fields of the NhiFeaturesData type accessible to USER role """
     return (
         ds.NhiFeaturesData.originScopes,
         ds.NhiFeaturesData.nhiLifecycleSupported,
+        ds.NhiFeaturesData.supportedConnectorModes,
     )
 def list_trivial_fields_PerAgentNhiOption(ds: DSLSchema):
     """ List all trivial fields of the PerAgentNhiOption type """
@@ -12788,6 +14239,7 @@ def list_trivial_fields_CampaignSnapshotReviewer(ds: DSLSchema):
         ds.CampaignSnapshotReviewer.email,
         ds.CampaignSnapshotReviewer.state,
         ds.CampaignSnapshotReviewer.type,
+        ds.CampaignSnapshotReviewer.username,
     )
 def list_trivial_user_fields_CampaignSnapshotReviewer(ds: DSLSchema):
     """ List trivial fields of the CampaignSnapshotReviewer type accessible to USER role """
@@ -12797,6 +14249,7 @@ def list_trivial_user_fields_CampaignSnapshotReviewer(ds: DSLSchema):
         ds.CampaignSnapshotReviewer.email,
         ds.CampaignSnapshotReviewer.state,
         ds.CampaignSnapshotReviewer.type,
+        ds.CampaignSnapshotReviewer.username,
     )
 def list_trivial_fields_CampaignReviewDelegationDetails(ds: DSLSchema):
     """ List all trivial fields of the CampaignReviewDelegationDetails type """
@@ -13264,6 +14717,10 @@ def list_trivial_fields_ProvidersPoliciesData(ds: DSLSchema):
 
 # End of file: andromeda/api/models/config/inventory_resource_mapping.proto
 
+# File: andromeda/api/models/config/connector_mode.proto
+
+# End of file: andromeda/api/models/config/connector_mode.proto
+
 # File: andromeda/api/models/config/external_license.proto
 
 # End of file: andromeda/api/models/config/external_license.proto
@@ -13279,6 +14736,10 @@ def list_trivial_fields_ProvidersPoliciesData(ds: DSLSchema):
 # File: andromeda/api/models/config/data_rules.proto
 
 # End of file: andromeda/api/models/config/data_rules.proto
+
+# File: andromeda/api/models/config/agent_application_gateway_bypass.proto
+
+# End of file: andromeda/api/models/config/agent_application_gateway_bypass.proto
 
 # File: andromeda/api/models/config/agent_gateway.proto
 
