@@ -3,7 +3,7 @@
 import argparse
 import os
 import logging
-from typing import Dict, Generator, List, Optional
+from typing import Callable, Dict, Generator, Iterable, List, Optional
 import functools
 import hashlib
 import json
@@ -1330,6 +1330,7 @@ class AndromedaInventory(dict):
                     ds.Group.provider.select(
                         ds.Provider.id, 
                         ds.Provider.name,
+                        ds.Provider.type,
                     ),
                 ),
                 ds.IdentityCohortGroupBreakdownEdge.members.select(*identity_set),
@@ -1642,7 +1643,10 @@ class AndromedaInventory(dict):
         for item in self.as_gql_generic_itr(partial_fn_itr, page_size=page_size):
             yield item
 
-    def get_provider_group_human_users_base_fn(self, provider_id: str, group_name: str, filters: dict, page_size: int, skip: int) -> Generator[dict, None, None]:
+    def get_provider_group_human_users_base_fn(self, provider_id: str, group_name: str, filters: dict,
+                                               page_size: int, skip: int) -> tuple[list[dict], int | None]:
+        """One page of a group's human members and the total matching `filters`, as the
+        (items, total) pair as_gql_generic_itr accepts."""
         logger.debug("Getting human members of group %s", group_name)
 
         ds = DSLSchema(self.gql_client.schema)
@@ -1694,8 +1698,9 @@ class AndromedaInventory(dict):
             # than raising, so a caller sees "no members" resolve the same way a
             # genuinely empty group does and can tell them apart via a name lookup.
             logger.debug("group %s not found in provider %s", group_name, provider_id)
-            return []
-        human_members_nodes = group_data['providerGroupsData']['members']['humanUsers']['edges']
+            return [], 0
+        human_users = group_data['providerGroupsData']['members']['humanUsers']
+        human_members_nodes = human_users['edges']
         human_members = []
         for h in human_members_nodes:
             node = h['node']
@@ -1707,7 +1712,10 @@ class AndromedaInventory(dict):
             human_members.append(node)
         logger.debug("group %s members: %s page_size %s skip %s",
                      group_name, len(human_members), page_size, skip)
-        return human_members
+        # The query selects pageInfo.count, the members matching `filters` across all
+        # pages; None when the server leaves it out.
+        total = (human_users.get('pageInfo') or {}).get('count')
+        return human_members, total
 
     def as_provider_group_humans_itr(self, provider_id: str, group_name: str, filters: dict = None,
                                      skip: int = 0, max_count: int = None) -> Generator[dict, None, None]:
@@ -1724,6 +1732,15 @@ class AndromedaInventory(dict):
             itr_kwargs["max_count"] = max_count
         for identity_origin_data in self.as_gql_generic_itr(partial_fn_itr, **itr_kwargs):
             yield identity_origin_data
+
+    def provider_group_humans_count(self, provider_id: str, group_name: str,
+                                    filters: dict = None) -> int | None:
+        """How many human members the group has, counting only those matching `filters`.
+        A one-row page, since only pageInfo.count is needed. 0 when no group has that
+        exact name; None when the server returns no count."""
+        _, total = self.get_provider_group_human_users_base_fn(
+            provider_id, group_name, filters, 1, 0)
+        return total
 
     def provider_assignable_users_base_fn(self, provider_id: str, provider_data: dict, filters: dict,
                                 page_size: int = 100, skip: int = 0) ->Generator[list, None, None]:
@@ -3456,9 +3473,9 @@ class AndromedaInventory(dict):
             ).select(
                 ds.UserConnection.edges.select(
                     ds.UserEdge.node.select(
-                        *gql_snippets.list_trivial_fields_User(ds),
+                        *self._trivial(ds, gql_snippets.list_trivial_fields_User),
                         ds.User.userData.select(
-                            *gql_snippets.list_trivial_fields_IdentityOriginData(ds),
+                            *self._trivial(ds, gql_snippets.list_trivial_fields_IdentityOriginData),
                         ),
                         ds.User.userProviderData(
                             # UserProviderDataFilters exposes `id`, not `providerId`.
@@ -3471,17 +3488,17 @@ class AndromedaInventory(dict):
                         ).select(
                             ds.UserProviderDataConnection.edges.select(
                                 ds.UserProviderDataEdge.node.select(
-                                    *gql_snippets.list_trivial_fields_Provider(ds),
+                                    *self._trivial(ds, gql_snippets.list_trivial_fields_Provider),
                                 ),
                                 ds.UserProviderDataEdge.userProviderData.select(
-                                    *gql_snippets.list_trivial_fields_UserProviderData(ds),
+                                    *self._trivial(ds, gql_snippets.list_trivial_fields_UserProviderData),
                                     ds.UserProviderData.userResolvedAssignments(
                                         pageArgs={"pageSize": page_size, "skip": skip},
                                         filters=assignment_filters
                                     ).select(
                                         ds.AccountPolicyUserResolvedAssignmentsConnection.edges.select(
                                             ds.AccountPolicyUserResolvedAssignmentEdge.node.select(
-                                                *gql_snippets.list_trivial_fields_AccountPolicyUserResolvedAssignment(ds),
+                                                *self._trivial(ds, gql_snippets.list_trivial_fields_AccountPolicyUserResolvedAssignment),
                                                 ds.AccountPolicyUserResolvedAssignment.scope.select(
                                                     *self._scope_selection(ds),
                                                 ),
@@ -3540,26 +3557,26 @@ class AndromedaInventory(dict):
             ).select(
                 ds.UserConnection.edges.select(
                     ds.UserEdge.node.select(
-                        *gql_snippets.list_trivial_fields_User(ds),
+                        *self._trivial(ds, gql_snippets.list_trivial_fields_User),
                         ds.User.userData.select(
-                            *gql_snippets.list_trivial_fields_IdentityOriginData(ds),
+                            *self._trivial(ds, gql_snippets.list_trivial_fields_IdentityOriginData),
                         ),
                         ds.User.userProviderData(
                             pageArgs={"pageSize": NESTED_PAGE_SIZE},
                         ).select(
                             ds.UserProviderDataConnection.edges.select(
                                 ds.UserProviderDataEdge.node.select(
-                                    *gql_snippets.list_trivial_fields_Provider(ds),
+                                    *self._trivial(ds, gql_snippets.list_trivial_fields_Provider),
                                 ),
                                 ds.UserProviderDataEdge.userProviderData.select(
-                                    *gql_snippets.list_trivial_fields_UserProviderData(ds),
+                                    *self._trivial(ds, gql_snippets.list_trivial_fields_UserProviderData),
                                     ds.UserProviderData.userResolvedAssignments(
                                         pageArgs={"pageSize": NESTED_PAGE_SIZE},
                                         filters=assignment_filters,
                                     ).select(
                                         ds.AccountPolicyUserResolvedAssignmentsConnection.edges.select(
                                             ds.AccountPolicyUserResolvedAssignmentEdge.node.select(
-                                                *gql_snippets.list_trivial_fields_AccountPolicyUserResolvedAssignment(ds),
+                                                *self._trivial(ds, gql_snippets.list_trivial_fields_AccountPolicyUserResolvedAssignment),
                                                 ds.AccountPolicyUserResolvedAssignment.scope.select(
                                                     *self._scope_selection(ds),
                                                 ),
@@ -3891,9 +3908,9 @@ class AndromedaInventory(dict):
             ).select(
                 ds.UserConnection.edges.select(
                     ds.UserEdge.node.select(
-                        *gql_snippets.list_trivial_fields_User(ds),
+                        *self._trivial(ds, gql_snippets.list_trivial_fields_User),
                         ds.User.userData.select(
-                            *gql_snippets.list_trivial_fields_IdentityOriginData(ds),
+                            *self._trivial(ds, gql_snippets.list_trivial_fields_IdentityOriginData),
                         ),
                         ds.User.userProviderData(
                             pageArgs={"pageSize": page_size, "skip": skip},
@@ -3901,7 +3918,7 @@ class AndromedaInventory(dict):
                         ).select(
                             ds.UserProviderDataConnection.edges.select(
                                 ds.UserProviderDataEdge.node.select(
-                                    *gql_snippets.list_trivial_fields_Provider(ds)
+                                    *self._trivial(ds, gql_snippets.list_trivial_fields_Provider)
                                 ),
                                 # Having an account in a provider is not the same as
                                 # holding an assignment there. Without this count the
@@ -3976,11 +3993,11 @@ class AndromedaInventory(dict):
             ).select(
                 ds.UserConnection.edges.select(
                     ds.UserEdge.node.select(
-                        *gql_snippets.list_trivial_fields_User(ds),
+                        *self._trivial(ds, gql_snippets.list_trivial_fields_User),
                         ds.User.userData.select(
-                            *gql_snippets.list_trivial_fields_IdentityOriginData(ds),
+                            *self._trivial(ds, gql_snippets.list_trivial_fields_IdentityOriginData),
                             ds.IdentityOriginData.identity.select(
-                                *gql_snippets.list_trivial_fields_Identity(ds),
+                                *self._trivial(ds, gql_snippets.list_trivial_fields_Identity),
                             ),
                         ),
                         ds.User.attributes.select(
@@ -4296,7 +4313,8 @@ class AndromedaInventory(dict):
         logger.debug("Groups Summary %s", data)
         return data
 
-    def as_identity_eligibility_details_base_fn(self, identity_id: str, filters: Optional[dict]=None, page_size: Optional[int]=None, skip: Optional[int]=None, summary: bool=False) -> Generator[dict, None, None]:
+    def as_identity_eligibility_details_base_fn(self, identity_id: str, filters: Optional[dict]=None, page_size: Optional[int]=None, skip: Optional[int]=None, summary: bool=False,
+                                                include_access_request_profile: bool=False) -> Generator[dict, None, None]:
         """Base function to iterate through identity eligibility.
 
         summary=True selects a slim projection: the identity, plus each eligibility's
@@ -4306,6 +4324,13 @@ class AndromedaInventory(dict):
         logs as "counting identity eligibility details rows". Broad questions ("what am I
         eligible for?") only need the slim shape; the full one is for drilling into a
         specific eligibility.
+
+        include_access_request_profile=True also selects each row's effective access request
+        profile's ITSM requirement (accessRequestProfile.itsmSettings.validItsmTicketCheckEnabled).
+        It is off by default because the server resolves an effective profile per row. It
+        applies to the full projection only, and only selects fields the caller's schema has.
+        The field is nullable and a row whose profile cannot be resolved (a bundle row, which
+        has no provider) comes back with accessRequestProfile null rather than failing the page.
 
         Returns (items, total_count); total_count comes from the query's own pageInfo.
         """
@@ -4367,6 +4392,10 @@ class AndromedaInventory(dict):
                 ds.IdentityOriginData.originUserUsername(),
             ),
         )
+        profile_selection = () if summary or not include_access_request_profile else self._select(
+            ds, "IdentityProviderEligibilityData",
+            [("accessRequestProfile", None, "PolicyAccessRequestProfile",
+              [("itsmSettings", None, "AccessRequestItsmSettings", ["validItsmTicketCheckEnabled"])])])
 
         query = dsl_gql(DSLQuery(
             ds.Query.Identity(
@@ -4386,6 +4415,7 @@ class AndromedaInventory(dict):
                         ds.IdentityProviderEligibilityDataEdge.node.select(
                             *gql_snippets.list_trivial_user_fields_IdentityProviderEligibilityData(ds),
                             *node_extra,
+                            *profile_selection,
                             ds.IdentityProviderEligibilityData.accountData.select(
                                 *gql_snippets.list_trivial_user_fields_IdentityProviderEligibilityAccountData(ds)
                             ),
@@ -4444,8 +4474,12 @@ class AndromedaInventory(dict):
                 )
             )
         ))
-        response = self.gql_client.execute(query, get_execution_result=True).formatted
-        details = response["data"]["Identity"]["eligibilityDetails"]
+        if profile_selection:
+            # A row whose profile does not resolve nulls that one field and must not fail the page.
+            data, _ = execute_allow_partial(self.gql_client, query)
+        else:
+            data = self.gql_client.execute(query, get_execution_result=True).formatted["data"]
+        details = data["Identity"]["eligibilityDetails"]
         eligibility = [node["node"] for node in details["edges"]]
         # pageInfo.count was already selected by this query and then thrown away, so the
         # iterator had to discover the end by fetching one page past it. Returning it lets
@@ -4457,7 +4491,8 @@ class AndromedaInventory(dict):
 
     def as_identity_eligibility_details_bounded(self, identity_id: str, filters: Optional[dict]=None,
                                                 page_size: Optional[int]=None, summary: bool=False,
-                                                max_total: int=500) -> tuple:
+                                                max_total: int=500,
+                                                include_access_request_profile: bool=False) -> tuple:
         """Fetch eligibilities, refusing to enumerate a result set bigger than max_total.
 
         Returns (items, total, too_large).
@@ -4470,7 +4505,8 @@ class AndromedaInventory(dict):
         """
         page_size = page_size if page_size else self.default_page_size
         items, total = self.as_identity_eligibility_details_base_fn(
-            identity_id, filters, page_size=page_size, skip=0, summary=summary)
+            identity_id, filters, page_size=page_size, skip=0, summary=summary,
+            include_access_request_profile=include_access_request_profile)
         if total is not None and total > max_total:
             logger.info("eligibility result too large: total=%s max_total=%s — not enumerating",
                         total, max_total)
@@ -4480,7 +4516,8 @@ class AndromedaInventory(dict):
         if total:
             for skip in range(page_size, total, page_size):
                 page, _ = self.as_identity_eligibility_details_base_fn(
-                    identity_id, filters, page_size=page_size, skip=skip, summary=summary)
+                    identity_id, filters, page_size=page_size, skip=skip, summary=summary,
+                    include_access_request_profile=include_access_request_profile)
                 if not page:
                     break
                 out.extend(page)
@@ -5300,13 +5337,12 @@ class AndromedaInventory(dict):
                     filters=filters,
                     pageArgs={"pageSize": page_size, "skip": skip}
                 ).select(
+                    # No pageInfo: selecting it makes the resolver run a count over every
+                    # identity of the tenant on each page, and nothing here reads it.
                     ds.DepartmentDataConnection.edges.select(
                         ds.DepartmentDataEdge.node.select(
                             *gql_snippets.list_trivial_fields_DepartmentData(ds),
                         ),
-                    ),
-                    ds.DepartmentDataConnection.pageInfo.select(
-                        *gql_snippets.list_trivial_fields_PageInfo(ds),
                     ),
                 )
             )
@@ -5317,12 +5353,13 @@ class AndromedaInventory(dict):
         logger.debug("num departments returned %s: items %s", len(items), items)
         return items
 
-    def as_tenant_departments_itr(self, filters=None, page_size: int = None) -> Generator[dict, None, None]:
+    def as_tenant_departments_itr(self, filters=None, page_size: int = None,
+            skip: int = 0) -> Generator[dict, None, None]:
+        """:param skip: row to start at among the matching departments, applied server-side."""
         page_size = page_size if page_size else self.default_page_size
         logger.debug("Fetching departments for filters %s", filters)
         partial_fn_itr = functools.partial(self.as_tenant_departments_base_fn, filters)
-        for item in self.as_gql_generic_itr(partial_fn_itr, page_size=page_size):
-            yield item
+        yield from self.as_gql_generic_itr(partial_fn_itr, page_size=page_size, start_skip=skip)
 
     def as_user_attribute_values_base_fn(self, key: str, value_filters: dict,
             page_size: int, skip: int) -> list:
@@ -5363,6 +5400,63 @@ class AndromedaInventory(dict):
         items = [edge["node"] for edge in value_edges]
         logger.debug("key=%s num values returned %s", key, len(items))
         return items
+
+    def as_user_attribute_value_counts_base_fn(self, key: str, value_filters: dict,
+            page_size: int, skip: int) -> tuple[list, int]:
+        """One page of ``{"value", "identityCount"}`` for an attribute key, most identities
+        first, and the number of distinct values (pageInfo.count, computed by the same SQL)."""
+        ds = DSLSchema(self.gql_client.schema)
+        key_filters = {"key": {"equals": key}}
+        if "identityType" in value_filters:
+            key_filters["identityType"] = value_filters["identityType"]
+        query = dsl_gql(DSLQuery(
+            ds.Query.UserAttributes(
+                filters=key_filters
+            ).select(
+                ds.UserAttributeKeysConnection.edges.select(
+                    ds.UserAttributeKeyEdge.node.select(
+                        ds.UserAttributeKeyEntry.key,
+                        ds.UserAttributeKeyEntry.valueCounts(
+                            pageArgs={"pageSize": page_size, "skip": skip},
+                            filters=value_filters,
+                        ).select(
+                            ds.UserAttributeValueCountsConnection.edges.select(
+                                ds.UserAttributeValueCountEdge.node.select(
+                                    ds.UserAttributeValueCount.value,
+                                    ds.UserAttributeValueCount.identityCount,
+                                ),
+                            ),
+                            ds.UserAttributeValueCountsConnection.pageInfo.select(
+                                ds.PageInfo.count,
+                            ),
+                        ),
+                    ),
+                ),
+            )
+        ))
+        response = self.gql_client.execute(query, get_execution_result=True).formatted
+        attr_edges = response["data"]["UserAttributes"]["edges"]
+        if not attr_edges:
+            return [], 0
+        counts = attr_edges[0]["node"]["valueCounts"]
+        items = [edge["node"] for edge in counts["edges"]]
+        total = (counts.get("pageInfo") or {}).get("count") or 0
+        logger.debug("key=%s value counts returned %s of %s", key, len(items), total)
+        return items, total
+
+    def as_user_attribute_value_counts_itr(self, key: str, value_filters: dict | None = None,
+            page_size: int = None, skip: int = 0,
+            identity_type: str | None = None) -> Generator[dict, None, None]:
+        """Every value of an attribute key with its identity count, most identities first.
+        :param skip: row to start at, applied server-side.
+        :param identity_type: HUMAN or SERVICE; unset means HUMAN."""
+        page_size = page_size if page_size else self.default_page_size
+        effective_filters = dict(value_filters or {})
+        if identity_type:
+            effective_filters["identityType"] = {"equals": identity_type}
+        partial_fn_itr = functools.partial(
+            self.as_user_attribute_value_counts_base_fn, key, effective_filters)
+        yield from self.as_gql_generic_itr(partial_fn_itr, page_size=page_size, start_skip=skip)
 
     def as_user_attribute_values_itr(self, key: str, value_filters: dict | None = None,
             page_size: int = None, skip: int = 0,
@@ -5652,6 +5746,32 @@ class AndromedaInventory(dict):
             selections.append(field.select(*children))
         return selections
 
+    def _trivial(self, ds: DSLSchema, snippet_fn: Callable[[DSLSchema], Iterable]) -> list:
+        """`snippet_fn(ds)`'s fields, minus those the caller's schema lacks.
+
+        The apiserver hides fields a role may not read from that role's introspection.
+        The generated list_trivial_fields_<Type> touches each as ds.<Type>.<field>, and
+        gql's DSL raises AttributeError on a missing one while the query is built, before
+        any request is sent. Relies on the generated functions only doing attribute
+        access (scripts/codegen/templates/python/graphql_query_snippets_template.py.j2).
+        """
+        schema = self.gql_client.schema
+
+        class _Type:
+            def __init__(self, type_name: str):
+                self._type_name = type_name
+
+            def __getattr__(self, field: str):
+                if has_field(schema, self._type_name, field):
+                    return getattr(getattr(ds, self._type_name), field)
+                return None
+
+        class _Ds:
+            def __getattr__(self, type_name: str) -> _Type:
+                return _Type(type_name)
+
+        return [f for f in snippet_fn(_Ds()) if f is not None]
+
     def _withheld(self, type_name: str, spec) -> list:
         """Top-level names in `spec` the caller's schema does not show (role-hidden)."""
         schema = self.gql_client.schema
@@ -5722,12 +5842,17 @@ class AndromedaInventory(dict):
         Returns (rows, total, restricted): `restricted` lists the fields left out for the
         caller's role (hidden from its schema, or refused by the server). Each row is the
         scalar fields in AGENT_LIST_FIELDS the role may read, `opsInsights` (type, level,
-        category, isAccepted), the first AGENT_LIST_OWNERS_PAGE_SIZE owner emails and
-        `owners_count`.
+        category, isAccepted), the first AGENT_LIST_OWNERS_PAGE_SIZE owner emails,
+        `owners_count` and `knowledge_bases_count`.
         """
         ds = DSLSchema(self.gql_client.schema)
+        # Only the count of knowledge bases / data stores: kept out of _agent_list_spec
+        # because the detail query selects the same field with its own page size.
+        kb_count = ("knowledgeBases", {"pageArgs": {"pageSize": 1}}, "KnowledgeBaseConnection",
+                    [("pageInfo", None, "PageInfo", ["count"])])
         connection, incomplete, withheld = self._agents_query(
-            ds, filters, page_size, skip, self._agent_list_spec(), lambda: ds.Query.Agents)
+            ds, filters, page_size, skip, self._agent_list_spec() + [kb_count],
+            lambda: ds.Query.Agents)
         rows = []
         for edge in (connection or {}).get("edges") or []:
             node = dict(edge.get("node") or {})
@@ -5735,6 +5860,9 @@ class AndromedaInventory(dict):
                 owners = node.pop("owners", None)
                 node["owners"] = self._owner_emails(owners)
                 node["owners_count"] = ((owners or {}).get("pageInfo") or {}).get("count")
+            if "knowledgeBases" in node:
+                kbs = node.pop("knowledgeBases", None)
+                node["knowledge_bases_count"] = ((kbs or {}).get("pageInfo") or {}).get("count")
             rows.append(node)
         restricted = sorted(set(withheld) | {p.split(".")[-1] for p in incomplete
                                              if not p.split(".")[-1].isdigit()})
@@ -6504,6 +6632,13 @@ class AndromedaInventory(dict):
                 ),
                 ds.AgentsSummary.groupedByModelKind(filters=filters).select(
                     *gql_snippets.list_trivial_fields_AgentsGroupedByModelKind(ds),
+                ),
+                ds.AgentsSummary.groupedByModel(filters=filters).select(
+                    *gql_snippets.list_trivial_fields_AgentsGroupedByModel(ds),
+                    ds.AgentsGroupedByModel.model.select(
+                        ds.AgentModel.name, ds.AgentModel.version,
+                        ds.AgentModel.provider, ds.AgentModel.kind,
+                    ),
                 ),
                 ds.AgentsSummary.groupedByAgentClass(filters=filters).select(
                     *gql_snippets.list_trivial_fields_AgentsGroupedByClass(ds),
